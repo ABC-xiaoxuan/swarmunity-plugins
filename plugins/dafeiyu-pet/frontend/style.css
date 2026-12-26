@@ -1,0 +1,2199 @@
+/* Swarmunity 插件：大肥鱼动态灵宠 (dafeiyu-pet) 样式 */
+
+/* 启用灵宠且处于小窝模式时，平滑接管左侧 .mascot-stage，同时兼容旧 custom_ui 不重叠 */
+.mascot-stage.dfy-pet-active .mascot-img,
+.mascot-stage.dfy-pet-active .qh-live-host,
+.mascot-stage.dfy-pet-active .qh-stage-toolbar,
+.mascot-stage.dfy-pet-active .qh-stage-hint {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+.dfy-nest-host {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  transition: background 1.4s ease;
+}
+
+/* 昼夜四时段柔和氛围光影 */
+.dfy-nest-host.dfy-time-morning {
+  background: radial-gradient(ellipse 85% 55% at 50% 24%, rgba(251, 191, 36, 0.14) 0%, rgba(56, 189, 248, 0.06) 54%, transparent 82%);
+}
+
+.dfy-nest-host.dfy-time-day {
+  background: radial-gradient(ellipse 85% 58% at 50% 28%, rgba(56, 189, 248, 0.14) 0%, rgba(99, 102, 241, 0.04) 55%, transparent 82%);
+}
+
+.dfy-nest-host.dfy-time-evening {
+  background: radial-gradient(ellipse 88% 58% at 50% 26%, rgba(244, 114, 182, 0.14) 0%, rgba(251, 146, 60, 0.09) 46%, transparent 82%);
+}
+
+.dfy-nest-host.dfy-time-night {
+  background: radial-gradient(ellipse 86% 62% at 50% 22%, rgba(99, 102, 241, 0.18) 0%, rgba(14, 165, 233, 0.08) 48%, transparent 84%);
+}
+
+/* ============================================================
+   全页气象氛围底色层（零毛玻璃滤镜 · 零显存负担 · 壁纸工坊启用时自动退让）
+   ============================================================ */
+.dfy-wx-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s ease, background 1.2s ease;
+}
+
+html.dfy-wx-bg-active:not(.wp-studio-active) #root {
+  position: relative;
+  z-index: 1;
+}
+
+.dfy-wx-backdrop.is-visible {
+  opacity: 1;
+}
+
+/* 开启壁纸工坊时气象背景自动让位，避免与自定义壁纸抢底色 */
+html.wp-studio-active .dfy-wx-backdrop {
+  opacity: 0 !important;
+  display: none !important;
+}
+
+/* 浅色主题（宣纸底）7 种气象氛围 */
+.dfy-wx-backdrop.is-wx-clear-day {
+  background:
+    radial-gradient(ellipse 52% 42% at 88% 4%, rgba(251, 191, 36, 0.2) 0%, rgba(254, 243, 199, 0.1) 46%, transparent 78%),
+    radial-gradient(ellipse 46% 36% at 14% 12%, rgba(56, 189, 248, 0.1) 0%, transparent 72%);
+}
+
+.dfy-wx-backdrop.is-wx-clear-night {
+  background:
+    radial-gradient(ellipse 58% 48% at 80% 8%, rgba(99, 102, 241, 0.14) 0%, rgba(56, 189, 248, 0.06) 52%, transparent 80%);
+}
+
+.dfy-wx-backdrop.is-wx-cloudy {
+  background:
+    linear-gradient(180deg, rgba(148, 163, 184, 0.14) 0%, rgba(203, 213, 225, 0.05) 42%, transparent 78%);
+}
+
+.dfy-wx-backdrop.is-wx-rain {
+  background:
+    linear-gradient(180deg, rgba(59, 130, 246, 0.16) 0%, rgba(71, 85, 105, 0.1) 46%, rgba(148, 163, 184, 0.06) 100%),
+    radial-gradient(ellipse 75% 42% at 50% 0%, rgba(37, 99, 235, 0.14) 0%, transparent 74%);
+}
+
+.dfy-wx-backdrop.is-wx-storm {
+  background:
+    linear-gradient(180deg, rgba(49, 46, 129, 0.24) 0%, rgba(51, 65, 85, 0.16) 52%, rgba(30, 41, 59, 0.1) 100%),
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(67, 56, 202, 0.18) 0%, transparent 74%);
+}
+
+.dfy-wx-backdrop.is-wx-wind {
+  background:
+    linear-gradient(108deg, rgba(14, 165, 233, 0.14) 0%, rgba(100, 116, 139, 0.1) 48%, rgba(20, 184, 166, 0.08) 100%);
+}
+
+.dfy-wx-backdrop.is-wx-fog {
+  background:
+    linear-gradient(180deg, rgba(203, 213, 225, 0.34) 0%, rgba(226, 232, 240, 0.22) 55%, rgba(241, 245, 249, 0.12) 100%);
+}
+
+.dfy-wx-backdrop.is-wx-snow {
+  background:
+    radial-gradient(ellipse 76% 48% at 50% 0%, rgba(186, 230, 253, 0.32) 0%, rgba(224, 242, 254, 0.12) 55%, transparent 82%);
+}
+
+/* 深色主题（黑曜底）7 种气象氛围 */
+[data-theme="dark"] .dfy-wx-backdrop.is-wx-clear-day {
+  background:
+    radial-gradient(ellipse 52% 42% at 88% 4%, rgba(245, 158, 11, 0.18) 0%, rgba(56, 189, 248, 0.07) 52%, transparent 80%);
+}
+
+[data-theme="dark"] .dfy-wx-backdrop.is-wx-clear-night {
+  background:
+    radial-gradient(ellipse 62% 48% at 82% 8%, rgba(99, 102, 241, 0.22) 0%, rgba(14, 165, 233, 0.09) 54%, transparent 82%);
+}
+
+[data-theme="dark"] .dfy-wx-backdrop.is-wx-cloudy {
+  background:
+    linear-gradient(180deg, rgba(100, 116, 139, 0.16) 0%, rgba(51, 65, 85, 0.06) 45%, transparent 78%);
+}
+
+[data-theme="dark"] .dfy-wx-backdrop.is-wx-rain {
+  background:
+    linear-gradient(180deg, rgba(29, 78, 216, 0.22) 0%, rgba(15, 23, 42, 0.18) 54%, transparent 100%),
+    radial-gradient(ellipse 75% 42% at 50% 0%, rgba(56, 189, 248, 0.16) 0%, transparent 74%);
+}
+
+[data-theme="dark"] .dfy-wx-backdrop.is-wx-storm {
+  background:
+    linear-gradient(180deg, rgba(67, 56, 202, 0.3) 0%, rgba(15, 23, 42, 0.26) 56%, transparent 100%),
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(129, 140, 248, 0.18) 0%, transparent 72%);
+}
+
+[data-theme="dark"] .dfy-wx-backdrop.is-wx-wind {
+  background:
+    linear-gradient(108deg, rgba(14, 165, 233, 0.2) 0%, rgba(30, 41, 59, 0.14) 50%, rgba(45, 212, 191, 0.12) 100%);
+}
+
+[data-theme="dark"] .dfy-wx-backdrop.is-wx-fog {
+  background:
+    linear-gradient(180deg, rgba(148, 163, 184, 0.22) 0%, rgba(100, 116, 139, 0.12) 58%, transparent 100%);
+}
+
+[data-theme="dark"] .dfy-wx-backdrop.is-wx-snow {
+  background:
+    radial-gradient(ellipse 78% 48% at 50% 0%, rgba(125, 211, 252, 0.2) 0%, rgba(56, 189, 248, 0.08) 56%, transparent 82%);
+}
+
+/* 左侧小窝联动气象色调 */
+.dfy-nest-host.dfy-wx-rain {
+  background: radial-gradient(ellipse 88% 60% at 50% 20%, rgba(59, 130, 246, 0.2) 0%, rgba(71, 85, 105, 0.1) 54%, transparent 86%) !important;
+}
+.dfy-nest-host.dfy-wx-storm {
+  background: radial-gradient(ellipse 88% 60% at 50% 20%, rgba(79, 70, 229, 0.26) 0%, rgba(30, 41, 59, 0.14) 54%, transparent 86%) !important;
+}
+.dfy-nest-host.dfy-wx-wind {
+  background: linear-gradient(115deg, rgba(14, 165, 233, 0.18) 0%, rgba(45, 212, 191, 0.1) 46%, transparent 82%) !important;
+}
+.dfy-nest-host.dfy-wx-fog {
+  background: linear-gradient(180deg, rgba(203, 213, 225, 0.3) 0%, rgba(226, 232, 240, 0.12) 60%, transparent 90%) !important;
+}
+
+/* 大风天气时大肥鱼头饰随风加快轻摆 */
+.dfy-actor.is-windy .dfy-santa-hat {
+  animation-duration: 1.35s !important;
+}
+
+/* 夜晚微烁星光 / 白天柔和泡泡点缀 */
+.dfy-ambient-dots {
+  position: absolute;
+  inset: 46px 14px 160px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.dfy-ambient-dot {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.42;
+}
+
+.dfy-nest-host.dfy-time-night .dfy-ambient-dot {
+  width: 4px;
+  height: 4px;
+  background: #e0f2fe;
+  box-shadow: 0 0 8px rgba(147, 197, 253, 0.85);
+}
+
+.dfy-nest-host:not(.dfy-time-night) .dfy-ambient-dot {
+  width: 7px;
+  height: 7px;
+  border: 1px solid rgba(147, 197, 253, 0.55);
+  background: rgba(186, 230, 253, 0.14);
+}
+
+@keyframes dfy-twinkle {
+  0%, 100% { opacity: 0.22; transform: translateY(0) scale(0.9); }
+  50% { opacity: 0.72; transform: translateY(-7px) scale(1.12); }
+}
+
+/* 2分钟无操作自动进入静止省电态：冻结一切CSS关键帧动画实现零GPU空转 */
+.dfy-world-layer.is-eco-idle *,
+.dfy-nest-host.is-eco-idle * {
+  animation-play-state: paused !important;
+}
+
+/* 左侧小窝微光水底氛围（避开底部 2~3 行对话气泡不遮挡） */
+.dfy-nest-floor {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 134px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(72, 168, 255, 0.26) 0%, rgba(72, 168, 255, 0.07) 56%, transparent 78%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+[data-theme="light"] .dfy-nest-floor {
+  background: radial-gradient(ellipse at center, rgba(56, 134, 214, 0.2) 0%, rgba(56, 134, 214, 0.05) 56%, transparent 78%);
+}
+
+/* 小窝地板 3 个精致 SVG 互动小摆件（抬高至对话框上方，绝不被遮盖） */
+.dfy-nest-props {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 132px;
+  height: 54px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.dfy-prop {
+  position: absolute;
+  bottom: 0;
+  transform: translateX(-50%);
+  pointer-events: auto;
+  appearance: none;
+  border: 1px solid rgba(148, 197, 255, 0.22);
+  background: rgba(14, 20, 32, 0.78);
+  border-radius: 14px;
+  padding: 5px 8px 4px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  color: rgba(235, 244, 255, 0.88);
+  transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.dfy-prop-svg {
+  width: 28px;
+  height: 26px;
+  display: block;
+  overflow: visible;
+}
+
+.dfy-prop-lbl {
+  font-size: 9.5px;
+  font-weight: 600;
+  opacity: 0.82;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.dfy-prop:hover {
+  transform: translateX(-50%) translateY(-3px) scale(1.07);
+  border-color: rgba(125, 211, 252, 0.62);
+  background: rgba(18, 28, 46, 0.72);
+  box-shadow: 0 6px 16px rgba(56, 189, 248, 0.24);
+}
+
+.dfy-prop.is-active {
+  border-color: rgba(251, 191, 36, 0.78);
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.36);
+}
+
+.dfy-prop .dfy-steam {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.dfy-prop.is-active .dfy-steam,
+.dfy-prop:hover .dfy-steam {
+  opacity: 0.85;
+  animation: dfy-steam-rise 1.6s ease-in-out infinite;
+}
+
+@keyframes dfy-steam-rise {
+  0% { transform: translateY(2px); opacity: 0.25; }
+  50% { transform: translateY(-2.5px); opacity: 0.9; }
+  100% { transform: translateY(-5px); opacity: 0.15; }
+}
+
+.dfy-prop.is-pulse {
+  border-color: rgba(56, 189, 248, 0.85);
+  animation: dfy-prop-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes dfy-prop-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.48); }
+  50% { box-shadow: 0 0 0 8px rgba(56, 189, 248, 0); }
+}
+
+[data-theme="light"] .dfy-prop {
+  background: rgba(255, 252, 246, 0.94);
+  color: #1f2b3d;
+  border-color: rgba(56, 118, 185, 0.2);
+  box-shadow: 0 3px 10px rgba(32, 42, 58, 0.08);
+}
+
+[data-theme="light"] .dfy-prop:hover {
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.dfy-prop-food { left: 14%; }
+.dfy-prop-water { left: 75%; }
+.dfy-prop-bed { left: 89%; }
+
+.dfy-vital-item.is-crit {
+  color: #f87171;
+}
+
+/* 平时极简角标 + 悬停平滑展开完整 HUD */
+.dfy-mini-corner {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 7;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(235, 243, 255, 0.88);
+  background: rgba(14, 20, 32, 0.74);
+  border: 1px solid rgba(148, 197, 255, 0.18);
+  opacity: 0.82;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+
+[data-theme="light"] .dfy-mini-corner {
+  color: #243248;
+  background: rgba(255, 252, 246, 0.9);
+  border-color: rgba(56, 118, 185, 0.18);
+}
+
+.dfy-nest-host.is-minimal-hud .dfy-hud-bar {
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.dfy-nest-host.is-minimal-hud .dfy-hud-bar > * {
+  pointer-events: none;
+}
+
+.mascot-stage:hover .dfy-nest-host.is-minimal-hud .dfy-hud-bar,
+.dfy-nest-host.is-minimal-hud .dfy-hud-bar:focus-within {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mascot-stage:hover .dfy-nest-host.is-minimal-hud .dfy-hud-bar > *,
+.dfy-nest-host.is-minimal-hud .dfy-hud-bar:focus-within > * {
+  pointer-events: auto;
+}
+
+.mascot-stage:hover .dfy-nest-host.is-minimal-hud .dfy-mini-corner,
+.dfy-nest-host:not(.is-minimal-hud) .dfy-mini-corner {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 番茄专注常驻极简倒计时胶囊（左对齐避开右上角天气卡） */
+.dfy-pomo-pill {
+  position: absolute;
+  top: 82px;
+  left: 10px;
+  z-index: 8;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #fff7ed;
+  background: linear-gradient(135deg, rgba(234, 88, 12, 0.92), rgba(245, 158, 11, 0.92));
+  border: 1px solid rgba(255, 237, 213, 0.35);
+  box-shadow: 0 6px 18px rgba(234, 88, 12, 0.28);
+}
+
+.dfy-pomo-pill.is-break {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.88), rgba(14, 165, 233, 0.88));
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.25);
+}
+
+.dfy-pomo-stop {
+  appearance: none;
+  border: none;
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dfy-pomo-stop:hover {
+  background: rgba(255, 255, 255, 0.38);
+}
+
+/* 顶部极简状态胶囊 + 快捷交互栏（双行自适应，窄侧栏也永不裁切右侧按钮） */
+.dfy-hud-bar {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.dfy-vitals-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  max-width: 100%;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(235, 243, 255, 0.92);
+  background: rgba(14, 20, 32, 0.84);
+  border: 1px solid rgba(120, 185, 255, 0.22);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.dfy-vitals-pill:hover {
+  border-color: rgba(120, 185, 255, 0.45);
+  background: rgba(18, 26, 42, 0.92);
+  transform: translateY(-1px);
+}
+
+[data-theme="light"] .dfy-vitals-pill {
+  color: #1f2b3d;
+  background: rgba(255, 252, 246, 0.94);
+  border-color: rgba(56, 118, 185, 0.2);
+  box-shadow: 0 3px 10px rgba(32, 42, 58, 0.08);
+}
+
+.dfy-vital-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+.dfy-vital-item.is-low {
+  color: #fbbf24;
+}
+
+.dfy-quick-bar {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px;
+  max-width: 100%;
+  padding: 3px 5px;
+  border-radius: 999px;
+  background: rgba(14, 20, 32, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  opacity: 0.94;
+  transition: opacity 0.18s ease;
+}
+
+.mascot-stage:hover .dfy-quick-bar,
+.dfy-quick-bar:focus-within {
+  opacity: 1;
+}
+
+[data-theme="light"] .dfy-quick-bar {
+  background: rgba(255, 252, 246, 0.94);
+  border-color: rgba(45, 36, 22, 0.14);
+  box-shadow: 0 3px 10px rgba(32, 42, 58, 0.08);
+}
+
+.dfy-qbtn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: rgba(236, 244, 255, 0.9);
+  width: 26px;
+  height: 24px;
+  border-radius: 999px;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.dfy-qbtn:hover {
+  background: rgba(96, 175, 255, 0.24);
+  transform: scale(1.08);
+}
+
+.dfy-qbtn:active {
+  transform: scale(0.92);
+}
+
+[data-theme="light"] .dfy-qbtn {
+  color: #1f2b3d;
+}
+
+/* 统一全视口灵宠世界层（位于小窝/任务卡上方，低于顶栏 30 与抽屉 40/50，绝不挡操作） */
+.dfy-world-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 28;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.dfy-world-layer.is-dragging-world {
+  z-index: 38;
+}
+
+/* 全页圣诞柔雪画布（零点击拦截、双主题清晰通透、后台自动休眠省电） */
+.dfy-snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+  display: block;
+}
+
+/* 拖拽靠近任务卡顶部时的落点指示条 */
+.dfy-perch-guide {
+  position: fixed;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.2), #38bdf8, #818cf8, rgba(56, 189, 248, 0.2));
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.85);
+  pointer-events: none;
+  z-index: 39;
+  display: none;
+}
+
+.dfy-perch-guide-tag {
+  position: absolute;
+  left: 50%;
+  top: -26px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(14, 116, 144, 0.92);
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.35);
+}
+
+/* 灵宠角色容器（以脚底中心 (left, top) 为锚点，全视口 2D 自由穿梭） */
+.dfy-actor {
+  position: fixed;
+  left: 210px;
+  top: 520px;
+  width: 240px;
+  height: 290px;
+  transform: translate3d(-50%, -100%, 0);
+  pointer-events: auto;
+  cursor: grab;
+  z-index: 4;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  touch-action: none;
+  overflow: visible;
+  user-select: none;
+}
+
+.dfy-actor.is-dragging {
+  cursor: grabbing;
+}
+
+.dfy-actor.is-away {
+  width: 158px;
+  height: 184px;
+}
+
+.dfy-actor-scaler {
+  position: relative;
+  width: 268px;
+  height: 300px;
+  flex-shrink: 0;
+  transform: scale(var(--dfy-eff-scale, 1));
+  transform-origin: center bottom;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: visible;
+}
+
+.dfy-actor.is-dragging .dfy-actor-scaler {
+  transition: none;
+}
+
+.dfy-actor-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: visible;
+  transition: transform 0.18s ease;
+}
+
+.dfy-actor-media.is-flipped {
+  transform: scaleX(-1);
+}
+
+.dfy-actor.is-popping .dfy-actor-media {
+  animation: dfy-pop 0.34s cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+@keyframes dfy-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.07, 0.94); }
+  75% { transform: scale(0.97, 1.04); }
+  100% { transform: scale(1); }
+}
+
+.dfy-actor-media.is-flipped.is-pop-anim {
+  animation: dfy-pop-flip 0.34s cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+@keyframes dfy-pop-flip {
+  0% { transform: scaleX(-1) scale(1); }
+  40% { transform: scaleX(-1) scale(1.07, 0.94); }
+  75% { transform: scaleX(-1) scale(0.97, 1.04); }
+  100% { transform: scaleX(-1) scale(1); }
+}
+
+/* 节日精致矢量头饰层（精准贴合大肥鱼头顶，支持 6 套节日主题无缝切换） */
+.dfy-hat-slot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.dfy-santa-hat {
+  position: absolute;
+  left: 50%;
+  bottom: 214px;
+  width: 134px;
+  height: 100px;
+  transform: translateX(-50%) rotate(-7deg);
+  transform-origin: 50% 82%;
+  z-index: 5;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.28s ease;
+  animation: dfy-hat-sway 3.4s ease-in-out infinite;
+}
+
+.dfy-hat-spring_festival {
+  bottom: 218px;
+  width: 126px;
+  height: 94px;
+  transform: translateX(-50%) rotate(-3deg);
+  animation: dfy-hat-sway-gentle 3.8s ease-in-out infinite;
+}
+
+.dfy-hat-sakura {
+  left: calc(50% + 26px);
+  bottom: 212px;
+  width: 112px;
+  height: 84px;
+  transform: translateX(-50%) rotate(8deg);
+  animation: dfy-hat-sway-sakura 3.6s ease-in-out infinite;
+}
+
+.dfy-hat-mid_autumn {
+  bottom: 218px;
+  width: 136px;
+  height: 102px;
+  transform: translateX(-50%) rotate(-2deg);
+  animation: dfy-hat-sway-gentle 3.6s ease-in-out infinite;
+}
+
+.dfy-hat-halloween {
+  bottom: 214px;
+  width: 146px;
+  height: 108px;
+  transform: translateX(-50%) rotate(-6deg);
+}
+
+.dfy-hat-birthday {
+  bottom: 218px;
+  width: 116px;
+  height: 88px;
+  transform: translateX(-50%) rotate(-5deg);
+}
+
+.dfy-actor-media.is-skin-wg .dfy-santa-hat {
+  left: calc(50% - 18px);
+  bottom: 186px;
+  width: 124px;
+  height: 92px;
+}
+
+.dfy-actor-media.is-skin-wg .dfy-hat-sakura {
+  left: calc(50% + 6px);
+  bottom: 184px;
+  width: 102px;
+  height: 76px;
+}
+
+.dfy-actor-media.is-skin-wg .dfy-hat-halloween {
+  bottom: 185px;
+  width: 134px;
+  height: 98px;
+}
+
+.dfy-santa-hat.is-hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(-8px) scale(0.92) rotate(-7deg);
+  animation: none;
+}
+
+@keyframes dfy-hat-sway {
+  0%, 100% { transform: translateX(-50%) rotate(-7deg) translateY(0); }
+  50% { transform: translateX(-50%) rotate(-4.5deg) translateY(-2.5px); }
+}
+
+@keyframes dfy-hat-sway-gentle {
+  0%, 100% { transform: translateX(-50%) rotate(-2.5deg) translateY(0); }
+  50% { transform: translateX(-50%) rotate(1.5deg) translateY(-2.5px); }
+}
+
+@keyframes dfy-hat-sway-sakura {
+  0%, 100% { transform: translateX(-50%) rotate(7deg) translateY(0); }
+  50% { transform: translateX(-50%) rotate(11deg) translateY(-2px); }
+}
+
+.dfy-santa-hat .dfy-pom {
+  transform-origin: 112px 58px;
+  animation: dfy-pom-bob 2.2s ease-in-out infinite;
+}
+
+@keyframes dfy-pom-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(2.5px); }
+}
+
+/* 6 套节日限定：小窝轻柔氛围色调与点缀 */
+.dfy-nest-host.dfy-fest-christmas .dfy-ambient-dot,
+.dfy-nest-host.is-christmas .dfy-ambient-dot {
+  width: 6px !important;
+  height: 6px !important;
+  border: none !important;
+  background: radial-gradient(circle, #ffffff 35%, rgba(224, 242, 254, 0.45) 100%) !important;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.85) !important;
+  animation: dfy-snow-fall 6.5s linear infinite !important;
+}
+
+.dfy-nest-host.dfy-fest-spring_festival {
+  background: radial-gradient(ellipse 88% 58% at 50% 24%, rgba(239, 68, 68, 0.14) 0%, rgba(245, 158, 11, 0.09) 48%, transparent 82%) !important;
+}
+.dfy-nest-host.dfy-fest-spring_festival .dfy-ambient-dot {
+  width: 6px !important;
+  height: 6px !important;
+  border: none !important;
+  background: radial-gradient(circle, #fde047 30%, rgba(239, 68, 68, 0.45) 100%) !important;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.7) !important;
+}
+
+.dfy-nest-host.dfy-fest-sakura {
+  background: radial-gradient(ellipse 88% 58% at 50% 24%, rgba(244, 114, 182, 0.15) 0%, rgba(251, 207, 232, 0.09) 50%, transparent 84%) !important;
+}
+.dfy-nest-host.dfy-fest-sakura .dfy-ambient-dot {
+  width: 7px !important;
+  height: 5px !important;
+  border: none !important;
+  border-radius: 60% 40% 60% 40% !important;
+  background: rgba(244, 114, 182, 0.65) !important;
+  animation: dfy-snow-fall 7.5s linear infinite !important;
+}
+
+.dfy-nest-host.dfy-fest-mid_autumn {
+  background: radial-gradient(ellipse 85% 58% at 50% 22%, rgba(245, 158, 11, 0.16) 0%, rgba(99, 102, 241, 0.08) 54%, transparent 84%) !important;
+}
+.dfy-nest-host.dfy-fest-mid_autumn .dfy-ambient-dot {
+  width: 5px !important;
+  height: 5px !important;
+  border: none !important;
+  background: radial-gradient(circle, #fef08a 35%, rgba(245, 158, 11, 0.45) 100%) !important;
+  box-shadow: 0 0 9px rgba(253, 224, 71, 0.8) !important;
+}
+
+.dfy-nest-host.dfy-fest-halloween {
+  background: radial-gradient(ellipse 86% 60% at 50% 22%, rgba(124, 58, 237, 0.17) 0%, rgba(249, 115, 22, 0.08) 50%, transparent 84%) !important;
+}
+.dfy-nest-host.dfy-fest-halloween .dfy-ambient-dot {
+  width: 5px !important;
+  height: 5px !important;
+  border: none !important;
+  background: radial-gradient(circle, #fb923c 35%, rgba(139, 92, 246, 0.5) 100%) !important;
+  box-shadow: 0 0 9px rgba(167, 139, 250, 0.8) !important;
+}
+
+.dfy-nest-host.dfy-fest-birthday {
+  background: radial-gradient(ellipse 88% 58% at 50% 24%, rgba(244, 114, 182, 0.13) 0%, rgba(56, 189, 248, 0.1) 48%, transparent 84%) !important;
+}
+.dfy-nest-host.dfy-fest-birthday .dfy-ambient-dot {
+  width: 6px !important;
+  height: 6px !important;
+  border: none !important;
+  background: radial-gradient(circle, #fde047 35%, rgba(244, 114, 182, 0.55) 100%) !important;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.75) !important;
+}
+
+@keyframes dfy-snow-fall {
+  0% { opacity: 0; transform: translate(0, -14px) scale(0.8); }
+  15% { opacity: 0.9; }
+  85% { opacity: 0.8; }
+  100% { opacity: 0; transform: translate(14px, 160px) scale(1.05); }
+}
+
+/* 双缓冲无缝 WebM 视频层（640x360 16:9 画面居中放大，裁去两侧空边让大肥鱼饱满呈现） */
+.dfy-video-slot {
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  width: 580px;
+  height: 330px;
+  transform: translateX(-50%);
+  object-fit: contain;
+  object-position: center bottom;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.14s ease;
+}
+
+.dfy-video-slot.is-front {
+  opacity: 1;
+}
+
+/* vlln/whale-girl 256x256 精灵图播放器（原生 1:1 清晰尺寸） */
+.dfy-sprite-box {
+  width: 256px;
+  height: 256px;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  image-rendering: auto;
+  pointer-events: none;
+}
+
+.dfy-sprite-box.motion-shake {
+  animation: dfy-shake 0.35s ease-in-out infinite;
+}
+
+.dfy-sprite-box.motion-tilt {
+  animation: dfy-tilt 0.7s ease-in-out infinite;
+}
+
+.dfy-sprite-box.motion-float {
+  animation: dfy-float 2.2s ease-in-out infinite;
+}
+
+.dfy-sprite-box.motion-wiggle {
+  animation: dfy-wiggle 1.4s ease-in-out infinite;
+}
+
+@keyframes dfy-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px) rotate(-2deg); }
+  75% { transform: translateX(4px) rotate(2deg); }
+}
+
+@keyframes dfy-tilt {
+  0%, 100% { transform: rotate(-7deg) translateY(0); }
+  50% { transform: rotate(7deg) translateY(-4px); }
+}
+
+@keyframes dfy-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes dfy-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-4deg); }
+  75% { transform: rotate(4deg); }
+}
+
+/* 睡眠 Zzz 飘字 + 点击爱心粒子 */
+.dfy-fx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  overflow: visible;
+}
+
+.dfy-float-particle {
+  position: absolute;
+  font-size: 14px;
+  font-weight: 700;
+  color: #93c5fd;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  animation: dfy-rise 1.25s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes dfy-rise {
+  0% { opacity: 0; transform: translate(-50%, 4px) scale(0.7); }
+  20% { opacity: 1; transform: translate(-50%, -8px) scale(1.05); }
+  100% { opacity: 0; transform: translate(-50%, -44px) scale(0.95); }
+}
+
+/* 主动对话气泡（保持 100% 原生清晰字号，支持靠近顶部时自动翻到下方显示） */
+.dfy-bubble {
+  position: absolute;
+  bottom: calc(var(--dfy-bubble-y, 286px) + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 260px;
+  min-width: 158px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: rgba(15, 22, 36, 0.94);
+  border: 1px solid rgba(110, 182, 255, 0.34);
+  color: #eef5ff;
+  font-size: 12px;
+  line-height: 1.5;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+  pointer-events: auto;
+  z-index: 9;
+  animation: dfy-bubble-in 0.22s cubic-bezier(0.22, 1.25, 0.36, 1);
+}
+
+.dfy-bubble.is-below {
+  bottom: auto;
+  top: calc(100% + 8px);
+}
+
+.dfy-bubble.is-below::after {
+  bottom: auto;
+  top: -6px;
+  transform: translateX(-50%) rotate(225deg);
+}
+
+.dfy-bubble.is-alert {
+  border-color: rgba(251, 191, 36, 0.65);
+  box-shadow: 0 10px 28px rgba(245, 158, 11, 0.24);
+}
+
+[data-theme="light"] .dfy-bubble {
+  background: rgba(255, 253, 249, 0.96);
+  color: #1c2432;
+  border-color: rgba(59, 130, 246, 0.32);
+  box-shadow: 0 10px 24px rgba(30, 42, 64, 0.14);
+}
+
+.dfy-bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 10px;
+  height: 10px;
+  transform: translateX(-50%) rotate(45deg);
+  background: inherit;
+  border-right: 1px solid rgba(110, 182, 255, 0.34);
+  border-bottom: 1px solid rgba(110, 182, 255, 0.34);
+}
+
+.dfy-bubble.is-alert::after {
+  border-right-color: rgba(251, 191, 36, 0.65);
+  border-bottom-color: rgba(251, 191, 36, 0.65);
+}
+
+@keyframes dfy-bubble-in {
+  0% { opacity: 0; transform: translateX(-50%) translateY(6px) scale(0.92); }
+  100% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+}
+
+.dfy-bubble-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.dfy-bubble-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: rgba(96, 165, 250, 0.14);
+}
+
+.dfy-bubble-text {
+  flex: 1;
+  word-break: break-word;
+}
+
+.dfy-bubble-close {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: rgba(180, 198, 224, 0.65);
+  font-size: 13px;
+  line-height: 1;
+  padding: 0 2px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.dfy-bubble-close:hover {
+  color: #ffffff;
+}
+
+.dfy-bubble-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 7px;
+}
+
+.dfy-bact {
+  appearance: none;
+  border: 1px solid rgba(120, 185, 255, 0.32);
+  background: rgba(59, 130, 246, 0.16);
+  color: #dbeafe;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.dfy-bact:hover {
+  background: rgba(59, 130, 246, 0.32);
+  transform: translateY(-1px);
+}
+
+.dfy-bact.is-primary {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+[data-theme="light"] .dfy-bact {
+  color: #1e40af;
+  background: rgba(59, 130, 246, 0.1);
+}
+
+[data-theme="light"] .dfy-bact.is-primary {
+  color: #ffffff;
+}
+
+/* 小窝轻巧外出状态条（大肥鱼去右侧任务卡逛逛时在左侧栏轻提示，一键喊回） */
+.dfy-nest-away {
+  position: absolute;
+  left: 50%;
+  bottom: 208px;
+  transform: translateX(-50%);
+  pointer-events: auto;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 84%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(14, 20, 32, 0.82);
+  border: 1px dashed rgba(120, 185, 255, 0.32);
+  color: rgba(226, 238, 255, 0.92);
+  font-size: 11.5px;
+  text-align: center;
+}
+
+.dfy-nest-away.is-visible {
+  display: flex;
+}
+
+[data-theme="light"] .dfy-nest-away {
+  background: rgba(255, 252, 245, 0.94);
+  color: #243042;
+  border-color: rgba(56, 118, 185, 0.28);
+}
+
+/* ============================================================
+   设置弹窗 & 插件设置卡片（原生适配 Swarmunity 宣纸浅色 / 黑曜深色双主题）
+   ============================================================ */
+.dfy-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(10, 14, 22, 0.58);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  animation: dfy-fade-in 0.16s ease-out;
+}
+
+@keyframes dfy-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.dfy-modal {
+  width: min(620px, 95vw);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  background: var(--bg-elev, #fbf9f4);
+  color: var(--text, #181d26);
+  border: 1px solid var(--border-strong, rgba(24, 29, 38, 0.16));
+  box-shadow: 0 24px 64px rgba(12, 18, 30, 0.28);
+  overflow: hidden;
+  animation: dfy-modal-pop 0.2s cubic-bezier(0.22, 1.15, 0.36, 1);
+}
+
+[data-theme="dark"] .dfy-modal {
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.62);
+}
+
+@keyframes dfy-modal-pop {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 顶部灵宠名片头栏 */
+.dfy-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px 14px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.09) 0%, rgba(242, 169, 59, 0.07) 100%);
+  border-bottom: 1px solid var(--border, rgba(24, 29, 38, 0.09));
+}
+
+.dfy-head-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.dfy-head-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  object-fit: cover;
+  background: var(--bg-card, #ffffff);
+  border: 1.5px solid rgba(56, 189, 248, 0.38);
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.16);
+  flex-shrink: 0;
+}
+
+.dfy-head-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.dfy-head-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dfy-modal-head h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text, #181d26);
+  letter-spacing: -0.01em;
+}
+
+.dfy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--amber-bg, rgba(217, 134, 18, 0.12));
+  color: var(--amber, #b86f09);
+  border: 1px solid var(--amber-border, rgba(217, 134, 18, 0.32));
+}
+
+.dfy-badge.is-jade {
+  background: var(--jade-bg, rgba(15, 138, 101, 0.1));
+  color: var(--jade, #0f8a65);
+  border-color: var(--jade-border, rgba(15, 138, 101, 0.3));
+}
+
+.dfy-head-sub {
+  font-size: 12px;
+  color: var(--text-muted, #727d91);
+}
+
+.dfy-close-btn {
+  appearance: none;
+  border: 1px solid var(--border, rgba(24, 29, 38, 0.1));
+  background: var(--bg-card, #ffffff);
+  color: var(--text-soft, #434d5e);
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.dfy-close-btn:hover {
+  background: var(--bg-subtle, #efeae0);
+  color: var(--text, #181d26);
+  transform: scale(1.06);
+}
+
+/* 胶囊式分段导航栏 */
+.dfy-modal-tabs-wrap {
+  padding: 12px 20px 0;
+}
+
+.dfy-modal-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--bg-subtle, #efeae0);
+  border: 1px solid var(--border, rgba(24, 29, 38, 0.08));
+}
+
+.dfy-tab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-soft, #434d5e);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 7px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.dfy-tab:hover {
+  color: var(--text, #181d26);
+}
+
+.dfy-tab.is-active {
+  background: var(--bg-card, #ffffff);
+  color: var(--text, #181d26);
+  box-shadow: 0 2px 8px rgba(18, 24, 38, 0.09);
+}
+
+[data-theme="dark"] .dfy-tab.is-active {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.dfy-modal-body {
+  padding: 16px 20px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* 2x2 生理指标卡片 */
+.dfy-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dfy-stat-card {
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border, rgba(24, 29, 38, 0.09));
+  box-shadow: 0 2px 8px rgba(18, 24, 38, 0.04);
+}
+
+.dfy-stat-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--text-soft, #434d5e);
+  margin-bottom: 8px;
+}
+
+.dfy-stat-head strong {
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text, #181d26);
+}
+
+.dfy-bar {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--bg-subtle, #efeae0);
+  overflow: hidden;
+}
+
+.dfy-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+  transition: width 0.3s ease;
+}
+
+.dfy-bar-fill.is-hunger { background: linear-gradient(90deg, #d97706, #fbbf24); }
+.dfy-bar-fill.is-energy { background: linear-gradient(90deg, #059669, #34d399); }
+.dfy-bar-fill.is-mood { background: linear-gradient(90deg, #db2777, #f472b6); }
+
+/* 快捷互动按钮网格 */
+.dfy-section-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted, #727d91);
+  letter-spacing: 0.02em;
+  margin-bottom: -6px;
+}
+
+.dfy-action-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.dfy-act-card {
+  appearance: none;
+  border: 1px solid var(--border, rgba(24, 29, 38, 0.1));
+  background: var(--bg-card, #ffffff);
+  color: var(--text, #181d26);
+  padding: 10px 10px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.dfy-act-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--border-strong, rgba(24, 29, 38, 0.22));
+  background: var(--bg-card-hover, #fcfbf8);
+  box-shadow: 0 4px 12px rgba(18, 24, 38, 0.08);
+}
+
+.dfy-act-card:active {
+  transform: scale(0.97);
+}
+
+.dfy-act-card.is-primary {
+  background: linear-gradient(135deg, #e89b2d, #d48212);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(212, 130, 18, 0.28);
+}
+
+.dfy-act-card.is-primary:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 6px 16px rgba(212, 130, 18, 0.34);
+}
+
+.dfy-act-row-sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dfy-act-pill {
+  appearance: none;
+  border: 1px dashed var(--border-strong, rgba(24, 29, 38, 0.18));
+  background: var(--bg-subtle, #efeae0);
+  color: var(--text-soft, #434d5e);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.dfy-act-pill:hover {
+  border-style: solid;
+  border-color: var(--amber-border, rgba(217, 134, 18, 0.45));
+  color: var(--text, #181d26);
+  background: var(--bg-card, #ffffff);
+}
+
+/* 设置项行 */
+.dfy-field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border, rgba(24, 29, 38, 0.09));
+  color: var(--text, #181d26);
+}
+
+.dfy-field-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text, #181d26);
+}
+
+.dfy-field-desc {
+  font-size: 11.5px;
+  color: var(--text-muted, #727d91);
+  margin-top: 2px;
+  line-height: 1.45;
+}
+
+.dfy-seg {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--bg-subtle, #efeae0);
+  border: 1px solid var(--border, rgba(24, 29, 38, 0.08));
+  flex-shrink: 0;
+}
+
+.dfy-seg button {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-soft, #434d5e);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.dfy-seg button.is-active {
+  background: var(--bg-card, #ffffff);
+  color: var(--text, #181d26);
+  box-shadow: 0 1px 6px rgba(18, 24, 38, 0.12);
+}
+
+/* 精致胶囊开关 */
+.dfy-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 40px;
+  height: 22px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.dfy-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.dfy-switch-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--border-strong, rgba(24, 29, 38, 0.2));
+  transition: background 0.18s ease;
+}
+
+.dfy-switch-track::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+  transition: transform 0.18s ease;
+}
+
+.dfy-switch input:checked + .dfy-switch-track {
+  background: #3b82f6;
+}
+
+.dfy-switch input:checked + .dfy-switch-track::after {
+  transform: translateX(18px);
+}
+
+.dfy-range-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.dfy-range-val {
+  min-width: 42px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 8px;
+  background: var(--bg-subtle, #efeae0);
+  color: var(--text, #181d26);
+  font-variant-numeric: tabular-nums;
+}
+
+.dfy-num-input {
+  width: 78px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong, rgba(24, 29, 38, 0.18));
+  background: var(--bg-elev, #fbf9f4);
+  color: var(--text, #181d26);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.dfy-rem-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--bg-subtle, #efeae0);
+  border: 1px solid var(--border, rgba(24, 29, 38, 0.1));
+}
+
+.dfy-rem-form input,
+.dfy-rem-form select {
+  padding: 7px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong, rgba(24, 29, 38, 0.16));
+  background: var(--bg-card, #ffffff);
+  color: var(--text, #181d26);
+  font-size: 12.5px;
+}
+
+.dfy-rem-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dfy-rem-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border, rgba(24, 29, 38, 0.09));
+  color: var(--text, #181d26);
+  font-size: 12.5px;
+}
+
+.dfy-credits {
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: var(--text-muted, #727d91);
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: var(--bg-subtle, #efeae0);
+  border: 1px solid var(--border, rgba(24, 29, 38, 0.08));
+}
+
+.dfy-credits strong {
+  color: var(--text-soft, #434d5e);
+}
+
+.dfy-credits a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+[data-theme="dark"] .dfy-credits a {
+  color: #60a5fa;
+}
+
+.dfy-credits a:hover {
+  text-decoration: underline;
+}
+
+.dfy-settings-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dfy-settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* 6 套节日换装选择器 */
+.dfy-fest-box {
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border, rgba(24, 29, 38, 0.1));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dfy-fest-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dfy-fest-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.dfy-fest-chip {
+  appearance: none;
+  border: 1px solid var(--border, rgba(24, 29, 38, 0.1));
+  background: var(--bg-subtle, rgba(148, 163, 184, 0.08));
+  color: var(--text, #181d26);
+  border-radius: 11px;
+  padding: 8px 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.dfy-fest-chip:hover {
+  transform: translateY(-1px);
+  border-color: rgba(56, 189, 248, 0.55);
+  background: var(--bg-card-hover, rgba(56, 189, 248, 0.08));
+}
+
+.dfy-fest-chip.is-active {
+  border-color: rgba(59, 130, 246, 0.72);
+  background: rgba(59, 130, 246, 0.12);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.14);
+}
+
+.dfy-fest-chip.is-auto-hit {
+  border-color: rgba(16, 185, 129, 0.65);
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.dfy-fest-ico {
+  font-size: 18px;
+  line-height: 1.1;
+}
+
+.dfy-fest-name {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.dfy-fest-sub {
+  font-size: 10.5px;
+  color: var(--text-muted, #727d91);
+  line-height: 1.3;
+}
+
+.dfy-bday-row {
+  padding-top: 8px;
+  border-top: 1px dashed var(--border, rgba(24, 29, 38, 0.1));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 560px) {
+  .dfy-action-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dfy-fest-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ============================================================
+   左侧灵宠小窝右上角独立实时天气卡片（玻璃拟态 · 双主题 · 支持折叠/展开/一键换城）
+   ============================================================ */
+.dfy-wx-widget {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 9;
+  pointer-events: auto;
+  width: 186px;
+  border-radius: 14px;
+  padding: 9px 11px;
+  background: rgba(255, 253, 249, 0.94);
+  color: var(--text, #181d26);
+  border: 1px solid rgba(56, 118, 185, 0.18);
+  box-shadow: 0 6px 20px rgba(24, 34, 52, 0.08);
+  transition: transform 0.18s ease, box-shadow 0.2s ease, width 0.2s ease, border-color 0.2s ease;
+  user-select: none;
+}
+
+.dfy-wx-widget:hover {
+  box-shadow: 0 10px 26px rgba(24, 34, 52, 0.13);
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+[data-theme="dark"] .dfy-wx-widget {
+  background: rgba(16, 23, 36, 0.9);
+  color: #eef3fc;
+  border-color: rgba(148, 197, 255, 0.2);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+}
+
+.dfy-wx-widget.is-clear {
+  background: linear-gradient(145deg, rgba(255, 251, 235, 0.9), rgba(255, 253, 249, 0.84));
+}
+
+.dfy-wx-widget.is-rain,
+.dfy-wx-widget.is-storm {
+  background: linear-gradient(145deg, rgba(239, 246, 255, 0.92), rgba(248, 250, 252, 0.86));
+  border-color: rgba(59, 130, 246, 0.28);
+}
+
+.dfy-wx-widget.is-snow {
+  background: linear-gradient(145deg, rgba(240, 249, 255, 0.92), rgba(255, 255, 255, 0.88));
+  border-color: rgba(125, 211, 252, 0.4);
+}
+
+[data-theme="dark"] .dfy-wx-widget.is-clear {
+  background: linear-gradient(145deg, rgba(45, 36, 22, 0.82), rgba(18, 24, 36, 0.84));
+}
+
+[data-theme="dark"] .dfy-wx-widget.is-rain,
+[data-theme="dark"] .dfy-wx-widget.is-storm {
+  background: linear-gradient(145deg, rgba(19, 34, 58, 0.86), rgba(16, 23, 36, 0.84));
+}
+
+[data-theme="dark"] .dfy-wx-widget.is-snow {
+  background: linear-gradient(145deg, rgba(22, 38, 56, 0.86), rgba(18, 24, 36, 0.86));
+}
+
+.dfy-wx-widget.is-collapsed {
+  width: auto;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.dfy-wx-mini-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dfy-wx-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.dfy-wx-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex: 1;
+}
+
+.dfy-wx-main-col {
+  min-width: 0;
+  flex: 1;
+}
+
+.dfy-wx-ico {
+  font-size: 22px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.dfy-wx-temp-line {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.dfy-wx-temp {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.dfy-wx-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-soft, #434d5e);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dfy-wx-city-row {
+  font-size: 10.5px;
+  color: var(--text-muted, #727d91);
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+.dfy-wx-city-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 72px;
+}
+
+.dfy-wx-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  flex-shrink: 0;
+  margin-top: -2px;
+}
+
+.dfy-wx-tbtn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-muted, #727d91);
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.dfy-wx-tbtn:hover {
+  background: var(--bg-subtle, rgba(148, 163, 184, 0.18));
+  color: var(--text, #181d26);
+}
+
+.dfy-wx-sub {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border, rgba(24, 29, 38, 0.08));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 10.5px;
+  color: var(--text-soft, #434d5e);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dfy-wx-expand {
+  margin-top: 7px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--border, rgba(24, 29, 38, 0.1));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.dfy-wx-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.dfy-wx-chip {
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--bg-subtle, rgba(148, 163, 184, 0.14));
+  color: var(--text-soft, #434d5e);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.dfy-wx-advice {
+  color: var(--text-soft, #434d5e);
+  line-height: 1.45;
+}
+
+.dfy-wx-acts {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dfy-wx-pv-tag {
+  color: #2563eb;
+  font-weight: 700;
+}
+
+[data-theme="dark"] .dfy-wx-pv-tag {
+  color: #60a5fa;
+}
+
+.dfy-wx-pv-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+
+.dfy-wx-pvbtn {
+  appearance: none;
+  border: 1px solid var(--border, rgba(24, 29, 38, 0.12));
+  background: var(--bg-subtle, rgba(148, 163, 184, 0.12));
+  color: var(--text, #181d26);
+  width: 23px;
+  height: 22px;
+  padding: 0;
+  border-radius: 7px;
+  font-size: 11.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.dfy-wx-pvbtn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(56, 189, 248, 0.6);
+}
+
+.dfy-wx-pvbtn.is-on {
+  border-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.2);
+}
+
+.dfy-wx-pvbtn.is-reset {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.dfy-act-pill.is-active {
+  border-color: rgba(59, 130, 246, 0.72);
+  background: rgba(59, 130, 246, 0.16);
+  color: var(--text, #181d26);
+}
+
+.dfy-wx-btn {
+  appearance: none;
+  border: 1px solid var(--border-strong, rgba(24, 29, 38, 0.14));
+  background: var(--bg-card, #ffffff);
+  color: var(--text, #181d26);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 3px 7px;
+  border-radius: 8px;
+  cursor: pointer;
+  flex: 1;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+
+.dfy-wx-btn:hover {
+  border-color: rgba(56, 189, 248, 0.55);
+  transform: translateY(-1px);
+}
+
+/* 中等宽度屏幕左侧栏收窄为 340px 时，天气卡自动落到双行 HUD 下方避免重叠 */
+@media (max-width: 1360px) {
+  .dfy-wx-widget {
+    top: 78px;
+    right: 10px;
+    width: 180px;
+  }
+}
+
+/* 每日复盘战报小卡片 & 实时天气卡片 */
+.dfy-weather-card {
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.11) 0%, rgba(99, 102, 241, 0.08) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.dfy-weather-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dfy-weather-main {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dfy-weather-temp {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text, #181d26);
+  font-variant-numeric: tabular-nums;
+}
+
+.dfy-weather-city {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text, #181d26);
+}
+
+.dfy-weather-desc {
+  font-size: 12px;
+  color: var(--text-soft, #434d5e);
+}
+
+.dfy-weather-city-input {
+  width: 118px;
+  padding: 6px 9px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong, rgba(24, 29, 38, 0.18));
+  background: var(--bg-elev, #fbf9f4);
+  color: var(--text, #181d26);
+  font-size: 12.5px;
+}
+
+.dfy-recap-card {
+  padding: 13px 15px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.1) 0%, rgba(242, 169, 59, 0.1) 100%);
+  border: 1px solid var(--amber-border, rgba(217, 134, 18, 0.32));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dfy-recap-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dfy-recap-rank {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text, #181d26);
+}
+
+.dfy-recap-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-soft, #434d5e);
+}
+
+.dfy-recap-chip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border, rgba(24, 29, 38, 0.1));
+  font-weight: 600;
+}
+
+.dfy-recap-comment {
+  font-size: 12.5px;
+  color: var(--text-soft, #434d5e);
+  line-height: 1.5;
+}
+
+/* 手机端迷你灵宠浮标（仅 <= 768px 显示，不挡主内容） */
+.dfy-mobile-fab {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .dfy-world-layer {
+    display: none;
+  }
+
+  .dfy-mobile-fab {
+    position: fixed;
+    right: 14px;
+    bottom: 74px;
+    z-index: 48;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px 5px 5px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong, rgba(24, 29, 38, 0.16));
+    background: var(--bg-card, #ffffff);
+    color: var(--text, #181d26);
+    box-shadow: 0 8px 24px rgba(15, 22, 36, 0.22);
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .dfy-mobile-fab img {
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    object-fit: cover;
+    border: 1.5px solid rgba(56, 189, 248, 0.5);
+  }
+
+  .dfy-mobile-fab.is-pomo {
+    border-color: rgba(245, 158, 11, 0.65);
+  }
+}

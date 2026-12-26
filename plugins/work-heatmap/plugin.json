@@ -1,0 +1,18 @@
+{
+  "id": "work-heatmap",
+  "name": "工作热力图",
+  "version": "1.4.1",
+  "author": "Swarmunity Community",
+  "description": "GitHub 经典绿格子工作热力图插件：融合 Notion 工程流水、Swarmunity 本机对话任务与本地 Git 提交，支持近 16 周 / 半年 / 全年 52 周视图、悬停预览、点击查看当天明细与一键跳转，可选常驻工作区顶部卡片。",
+  "frontend": {
+    "entry": "frontend/entry.js",
+    "style": "frontend/style.css"
+  },
+  "backend": {
+    "entry": "backend.py"
+  },
+  "assistant": {
+    "summary": "查看或同步 GitHub 风格工作热力图（汇总 Notion 工程流水、本机对话与 Git 提交）",
+    "prompt": "用户想查看工作热力图统计、某天工作记录或把 Notion「工程日报 · 问题解决流水」新记录同步到 Swarmunity 热力图插件时，可通过 `python -m zhongling.ctl plugin-call work-heatmap <METHOD> <PATH> [--json '...']` 调用本插件接口：\n1. 查询热力图与汇总统计：`GET /heatmap?weeks=52&source=all&force=false`\n2. 修改配置（默认周数、默认来源、是否置顶首页卡片、Git 扫描开关、Notion 数据库 ID）：`PATCH /config`\n3. 增量/全量同步 Notion 工程流水条目：`POST /sync-notion`，传 `{\"items\": [{\"id\": \"...\", \"date\": \"YYYY-MM-DD\", \"title\": \"...\", \"module\": \"...\", \"kind\": \"...\", \"status\": \"...\", \"summary\": \"...\", \"commit\": \"...\", \"url\": \"https://...\"}], \"replace\": false}`（或传 `{\"pull\": true}` 用已保存的 Notion 令牌直接拉取）"
+  }
+}

@@ -1,0 +1,897 @@
+/* Swarmunity 社区插件：背景壁纸工坊 (wallpaper-studio) — 样式完全隔离在 .wp-studio-* / .wps-* */
+
+/* ============================================================
+   1. 底层固定壁纸舞台（绝不遮挡点击、绝不干扰 #root 内部层叠）
+   ============================================================ */
+
+.wp-studio-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.wp-studio-stage.is-visible {
+  opacity: 1;
+}
+
+/* 卧底模式开启且勾选自动隐藏时，CSS 层即刻兜底隐藏 */
+html[data-undercover="1"][data-wp-hide-undercover="1"] .wp-studio-stage {
+  display: none !important;
+}
+
+.wp-studio-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: scale(var(--wp-scale, 1));
+  filter: blur(var(--wp-blur, 0px)) brightness(var(--wp-brightness, 1));
+  transition: filter 0.14s ease-out, transform 0.14s ease-out;
+}
+
+.wp-studio-img {
+  width: 100%;
+  height: 100%;
+  display: none;
+  object-fit: cover;
+  object-position: center center;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.wp-studio-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background-image:
+    radial-gradient(circle at 24% 28%, rgba(255, 255, 255, 0.05) 0%, transparent 45%),
+    radial-gradient(circle at 78% 72%, rgba(255, 255, 255, 0.04) 0%, transparent 48%);
+}
+
+.wp-studio-stage.is-preset .wp-studio-grain {
+  opacity: 1;
+}
+
+.wp-studio-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #070a11;
+  opacity: var(--wp-scrim, 0.32);
+  transition: opacity 0.14s ease-out, background-color 0.22s ease;
+}
+
+[data-theme="light"] .wp-studio-scrim {
+  background: #f6f2e9;
+}
+
+/* ============================================================
+   2. 壁纸启用时主界面通透与双主题毛玻璃适配
+   ============================================================ */
+
+html.wp-studio-active body {
+  background: transparent !important;
+}
+
+html.wp-studio-active #root {
+  position: relative;
+  z-index: 1;
+}
+
+/* 左侧立绘 / Live2D / 3D 大肥鱼舞台：保留人物与交互层完全不动，柔和去底框 */
+html.wp-studio-active .mascot-stage {
+  background:
+    radial-gradient(ellipse 68% 50% at 50% 42%, rgba(242, 169, 59, 0.06) 0%, transparent 72%) !important;
+}
+
+html.wp-studio-active[data-theme="light"] .mascot-stage {
+  background:
+    radial-gradient(ellipse 70% 52% at 50% 42%, rgba(255, 252, 245, 0.22) 0%, transparent 74%) !important;
+}
+
+/* 顶部栏 / 移动端底栏 / 导航条（深色主题：轻量高可读半透，避免全屏实时模糊拖慢显卡） */
+html.wp-studio-active .topbar,
+html.wp-studio-active .m-topbar,
+html.wp-studio-active .m-bottom-dock,
+html.wp-studio-active .m-chat-header,
+html.wp-studio-active .m-composer {
+  background: rgba(14, 19, 29, var(--wp-elev-alpha-dark, 0.86)) !important;
+  border-color: rgba(255, 255, 255, 0.11);
+}
+
+/* 主区卡片 / 雷达 / 筛选胶囊（深色主题） */
+html.wp-studio-active .work-card,
+html.wp-studio-active .card-block,
+html.wp-studio-active .radar-panel,
+html.wp-studio-active .radar-card,
+html.wp-studio-active .empty-hero,
+html.wp-studio-active .m-empty-box,
+html.wp-studio-active .mascot-expand-fab,
+html.wp-studio-active .plugin-card {
+  background: rgba(20, 26, 38, var(--wp-card-alpha-dark, 0.82)) !important;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+html.wp-studio-active .work-card.is-attention {
+  background: linear-gradient(
+    135deg,
+    rgba(242, 169, 59, 0.16),
+    rgba(20, 26, 38, var(--wp-card-alpha-dark, 0.72)) 58%
+  ) !important;
+}
+
+html.wp-studio-active .work-card.is-error {
+  background: linear-gradient(
+    135deg,
+    rgba(248, 113, 113, 0.16),
+    rgba(20, 26, 38, var(--wp-card-alpha-dark, 0.72)) 58%
+  ) !important;
+}
+
+html.wp-studio-active .work-card.is-running {
+  background: linear-gradient(
+    135deg,
+    rgba(52, 211, 153, 0.15),
+    rgba(20, 26, 38, var(--wp-card-alpha-dark, 0.72)) 58%
+  ) !important;
+}
+
+html.wp-studio-active .tab:not(.active):not(.tab-warn),
+html.wp-studio-active .proj-pill:not(.active),
+html.wp-studio-active .m-filter-pill:not(.active) {
+  background: rgba(16, 22, 33, var(--wp-subtle-alpha-dark, 0.8)) !important;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+html.wp-studio-active .tab.tab-warn:not(.active) {
+  background: color-mix(in srgb, var(--amber-bg) 42%, rgba(16, 22, 33, 0.88)) !important;
+}
+
+html.wp-studio-active .proj-pill.active,
+html.wp-studio-active .tab.tab-toggle.is-on {
+  background: color-mix(in srgb, var(--indigo-bg) 48%, rgba(16, 22, 33, 0.88)) !important;
+}
+
+html.wp-studio-active .watchers-strip {
+  background: color-mix(in srgb, var(--indigo-bg) 36%, rgba(18, 24, 36, var(--wp-card-alpha-dark, 0.84))) !important;
+}
+
+/* 移动端容器透出壁纸 */
+html.wp-studio-active .m-screen {
+  background: transparent !important;
+}
+
+html.wp-studio-active .m-filter-bar,
+html.wp-studio-active .m-quick-chips {
+  background: rgba(12, 16, 24, 0.68) !important;
+}
+
+html.wp-studio-active .m-inbox-row {
+  background: rgba(18, 24, 36, var(--wp-card-alpha-dark, 0.8)) !important;
+}
+
+/* 侧滑抽屉轻度半透（保持高可读性与高帧率） */
+html.wp-studio-active .drawer {
+  background: rgba(16, 21, 31, 0.94) !important;
+}
+
+/* ============================================================
+   3. 浅色主题（data-theme="light"）毛玻璃与高对比度保障
+   ============================================================ */
+
+html.wp-studio-active[data-theme="light"] .topbar,
+html.wp-studio-active[data-theme="light"] .m-topbar,
+html.wp-studio-active[data-theme="light"] .m-bottom-dock,
+html.wp-studio-active[data-theme="light"] .m-chat-header,
+html.wp-studio-active[data-theme="light"] .m-composer {
+  background: rgba(252, 250, 245, var(--wp-elev-alpha-light, 0.82)) !important;
+  border-color: rgba(24, 29, 38, 0.12);
+}
+
+html.wp-studio-active[data-theme="light"] .work-card,
+html.wp-studio-active[data-theme="light"] .card-block,
+html.wp-studio-active[data-theme="light"] .radar-panel,
+html.wp-studio-active[data-theme="light"] .radar-card,
+html.wp-studio-active[data-theme="light"] .empty-hero,
+html.wp-studio-active[data-theme="light"] .m-empty-box,
+html.wp-studio-active[data-theme="light"] .mascot-expand-fab,
+html.wp-studio-active[data-theme="light"] .plugin-card {
+  background: rgba(255, 254, 250, var(--wp-card-alpha-light, 0.76)) !important;
+  border-color: rgba(24, 29, 38, 0.12);
+  box-shadow: 0 6px 20px rgba(24, 29, 38, 0.06);
+}
+
+html.wp-studio-active[data-theme="light"] .work-card.is-attention {
+  background: linear-gradient(
+    135deg,
+    rgba(217, 134, 18, 0.14),
+    rgba(255, 254, 250, var(--wp-card-alpha-light, 0.78)) 58%
+  ) !important;
+}
+
+html.wp-studio-active[data-theme="light"] .work-card.is-error {
+  background: linear-gradient(
+    135deg,
+    rgba(201, 56, 56, 0.12),
+    rgba(255, 254, 250, var(--wp-card-alpha-light, 0.78)) 58%
+  ) !important;
+}
+
+html.wp-studio-active[data-theme="light"] .work-card.is-running {
+  background: linear-gradient(
+    135deg,
+    rgba(15, 138, 101, 0.12),
+    rgba(255, 254, 250, var(--wp-card-alpha-light, 0.78)) 58%
+  ) !important;
+}
+
+html.wp-studio-active[data-theme="light"] .tab:not(.active):not(.tab-warn),
+html.wp-studio-active[data-theme="light"] .proj-pill:not(.active),
+html.wp-studio-active[data-theme="light"] .m-filter-pill:not(.active) {
+  background: rgba(251, 249, 244, var(--wp-subtle-alpha-light, 0.78)) !important;
+  border-color: rgba(24, 29, 38, 0.12);
+}
+
+html.wp-studio-active[data-theme="light"] .tab.tab-warn:not(.active) {
+  background: color-mix(in srgb, var(--amber-bg) 35%, rgba(255, 252, 246, 0.88)) !important;
+}
+
+html.wp-studio-active[data-theme="light"] .proj-pill.active,
+html.wp-studio-active[data-theme="light"] .tab.tab-toggle.is-on {
+  background: color-mix(in srgb, var(--indigo-bg) 35%, rgba(255, 252, 246, 0.88)) !important;
+}
+
+html.wp-studio-active[data-theme="light"] .watchers-strip {
+  background: color-mix(in srgb, var(--indigo-bg) 28%, rgba(255, 253, 249, var(--wp-card-alpha-light, 0.82))) !important;
+}
+
+html.wp-studio-active[data-theme="light"] .m-filter-bar,
+html.wp-studio-active[data-theme="light"] .m-quick-chips {
+  background: rgba(248, 245, 238, 0.56) !important;
+}
+
+html.wp-studio-active[data-theme="light"] .m-inbox-row {
+  background: rgba(255, 254, 250, var(--wp-card-alpha-light, 0.78)) !important;
+}
+
+html.wp-studio-active[data-theme="light"] .drawer {
+  background: rgba(251, 249, 244, 0.92) !important;
+}
+
+/* ============================================================
+   4. 设置页内嵌摘要卡片 (.wps-settings-*)
+   ============================================================ */
+
+.wps-settings-box {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border, rgba(148, 163, 184, 0.25));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wps-settings-status {
+  color: var(--text);
+}
+
+.wps-settings-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ============================================================
+   5. 背景壁纸工坊弹窗 (.wps-backdrop / .wps-panel)
+   ============================================================ */
+
+.wps-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1180;
+  background: rgba(6, 10, 18, 0.22);
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 62px 20px 20px;
+  transition: background-color 0.16s ease;
+}
+
+.wps-backdrop.is-peeking {
+  background: transparent;
+}
+
+.wps-panel {
+  width: min(500px, 94vw);
+  max-height: calc(100dvh - 82px);
+  background: var(--bg-elev, #121721);
+  color: var(--text, #eef1f6);
+  border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.16));
+  border-radius: 16px;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+[data-theme="light"] .wps-panel {
+  background: rgba(253, 251, 247, 0.94);
+  box-shadow: 0 20px 48px rgba(24, 29, 38, 0.16);
+}
+
+.wps-backdrop.is-peeking .wps-panel {
+  opacity: 0.08;
+  transform: scale(0.985);
+}
+
+.wps-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  flex-shrink: 0;
+}
+
+.wps-head-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.wps-head-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--amber-bg, rgba(242, 169, 59, 0.14));
+  border: 1px solid var(--amber-border, rgba(242, 169, 59, 0.35));
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.wps-head-title h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.wps-head-sub {
+  font-size: 11.5px;
+  color: var(--text-muted, #768399);
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 290px;
+}
+
+.wps-head-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.wps-icon-btn {
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+  background: var(--bg-subtle, rgba(255, 255, 255, 0.05));
+  color: var(--text-soft, #b2bccb);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.wps-icon-btn:hover {
+  background: var(--bg-card-hover, rgba(255, 255, 255, 0.1));
+  color: var(--text);
+}
+
+.wps-notice {
+  margin: 10px 16px 0;
+  padding: 8px 11px;
+  border-radius: 9px;
+  font-size: 12px;
+  background: var(--indigo-bg, rgba(139, 149, 255, 0.12));
+  border: 1px solid var(--indigo-border, rgba(139, 149, 255, 0.32));
+  color: var(--text);
+  flex-shrink: 0;
+}
+
+.wps-notice.is-warn {
+  background: var(--coral-bg, rgba(248, 113, 113, 0.12));
+  border-color: var(--coral-border, rgba(248, 113, 113, 0.35));
+  color: var(--coral, #f87171);
+}
+
+.wps-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 10px 16px 6px;
+  flex-shrink: 0;
+}
+
+.wps-tab {
+  appearance: none;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  background: var(--bg-subtle, rgba(255, 255, 255, 0.04));
+  color: var(--text-soft, #b2bccb);
+  border-radius: 9px;
+  padding: 7px 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+
+.wps-tab:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.wps-tab.is-active {
+  background: var(--amber-bg, rgba(242, 169, 59, 0.15));
+  border-color: var(--amber-border, rgba(242, 169, 59, 0.45));
+  color: var(--amber, #f2a93b);
+  font-weight: 700;
+}
+
+.wps-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* 预设网格 */
+.wps-preset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.wps-preset-card {
+  appearance: none;
+  text-align: left;
+  padding: 7px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border, rgba(255, 255, 255, 0.1));
+  background: var(--bg-card, rgba(255, 255, 255, 0.04));
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.wps-preset-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--border-strong);
+}
+
+.wps-preset-card.is-selected {
+  border-color: var(--amber, #f2a93b);
+  box-shadow: 0 0 0 2px var(--amber-bg, rgba(242, 169, 59, 0.18));
+}
+
+.wps-preset-thumb {
+  position: relative;
+  height: 58px;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.wps-thumb-default {
+  background:
+    repeating-linear-gradient(
+      135deg,
+      var(--bg-subtle) 0,
+      var(--bg-subtle) 10px,
+      var(--bg-elev) 10px,
+      var(--bg-elev) 20px
+    );
+  display: grid;
+  place-items: center;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.wps-check-badge {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 20px;
+  height: 20px;
+  border-radius: 99px;
+  background: var(--amber, #f2a93b);
+  color: #111;
+  font-size: 11px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.wps-preset-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 0 2px;
+}
+
+.wps-preset-meta strong {
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+
+.wps-preset-meta span {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* 本地上传 & 壁纸库 */
+.wps-library-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wps-dropzone {
+  border: 1.5px dashed var(--border-strong, rgba(255, 255, 255, 0.2));
+  border-radius: 12px;
+  padding: 16px 14px;
+  background: var(--bg-subtle, rgba(255, 255, 255, 0.03));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.wps-dropzone:hover,
+.wps-dropzone.is-drag {
+  border-color: var(--amber, #f2a93b);
+  background: var(--amber-bg, rgba(242, 169, 59, 0.09));
+}
+
+.wps-dropzone.is-busy {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.wps-drop-ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.wps-drop-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wps-drop-text strong {
+  font-size: 13px;
+}
+
+.wps-drop-text span {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.wps-empty {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  padding: 16px 8px;
+}
+
+.wps-lib-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.wps-lib-item {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+  background: var(--bg-subtle);
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+
+.wps-lib-item:hover {
+  transform: translateY(-1px);
+  border-color: var(--border-strong);
+}
+
+.wps-lib-item.is-selected {
+  border-color: var(--amber, #f2a93b);
+  box-shadow: 0 0 0 2px var(--amber-bg, rgba(242, 169, 59, 0.2));
+}
+
+.wps-lib-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.wps-anim-tag {
+  position: absolute;
+  left: 5px;
+  top: 5px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 9.5px;
+  font-weight: 700;
+  background: rgba(15, 23, 42, 0.78);
+  color: #34d399;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+
+.wps-del-btn {
+  appearance: none;
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(15, 20, 30, 0.76);
+  color: #f87171;
+  font-size: 11px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  opacity: 0.85;
+  transition: opacity 0.14s ease, background 0.14s ease;
+}
+
+.wps-del-btn:hover {
+  opacity: 1;
+  background: rgba(220, 38, 38, 0.9);
+  color: #fff;
+}
+
+.wps-lib-cap {
+  position: absolute;
+  left: 5px;
+  bottom: 5px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 10px;
+  color: #e4e4e7;
+  background: rgba(10, 14, 22, 0.68);
+}
+
+/* URL 表单 */
+.wps-url-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wps-field-lbl {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.wps-url-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.wps-url-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.wps-url-hint {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.wps-divider {
+  height: 1px;
+  background: var(--border, rgba(255, 255, 255, 0.1));
+}
+
+/* 微调滑块区 */
+.wps-tune-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wps-tune-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wps-tune-head strong {
+  font-size: 13px;
+}
+
+.wps-tune-head span {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.wps-sliders {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+
+.wps-slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wps-slider-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+.wps-slider-meta strong {
+  font-size: 11.5px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.wps-slider-row input[type="range"] {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--amber, #f2a93b);
+  cursor: pointer;
+}
+
+.wps-opts-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+
+.wps-fit-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wps-opt-lbl {
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+.wps-seg {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+
+.wps-seg button {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 11.5px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.wps-seg button.is-active {
+  background: var(--bg-card);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+}
+
+.wps-switch-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-soft);
+  cursor: pointer;
+  user-select: none;
+}
+
+.wps-switch-row input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+  accent-color: var(--amber, #f2a93b);
+}
+
+.wps-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 16px;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   6. 手机端自适应 (<= 768px)
+   ============================================================ */
+
+@media (max-width: 768px) {
+  .wps-backdrop {
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .wps-panel {
+    width: 100%;
+    max-width: 100%;
+    max-height: 86dvh;
+    border-radius: 18px 18px 0 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .wps-sliders {
+    grid-template-columns: 1fr;
+  }
+
+  .wps-lib-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

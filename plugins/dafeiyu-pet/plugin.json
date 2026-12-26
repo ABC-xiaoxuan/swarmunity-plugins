@@ -1,0 +1,19 @@
+{
+  "id": "dafeiyu-pet",
+  "name": "大肥鱼动态灵宠",
+  "version": "1.8.0",
+  "author": "Swarmunity Community",
+  "description": "基于 GitHub 现成开源标准大肥鱼素材的自主动态交互灵宠：支持自己去干饭、巡逻游动、打盹睡觉、撒娇互动、主动冒泡对话、久坐与喝水提醒、自定义定时提醒及 Agent 实时状态联动，内置双开源皮肤一键切换。",
+  "homepage": "https://github.com/PC2005-cloud/dsh-pet",
+  "frontend": {
+    "entry": "frontend/entry.js",
+    "style": "frontend/style.css"
+  },
+  "backend": {
+    "entry": "backend.py"
+  },
+  "assistant": {
+    "summary": "查看或操控大肥鱼动态灵宠（喂食、记录喝水、切换皮肤/漫游模式、设置久坐/喝水提醒或自定义定时提醒）",
+    "prompt": "用户想查看大肥鱼灵宠状态、投喂、哄睡/叫醒、切换皮肤或设置久坐/喝水/自定义定时提醒时，可通过 `python -m zhongling.ctl plugin-call dafeiyu-pet <METHOD> <PATH> [--json '...']` 调用本插件接口：\n1. 查询灵宠当前状态、饱食/精力/心情/亲密度、今日喝水杯数、提醒配置与自定义定时提醒列表：`GET /state`；查询当前免费实时天气与未来 2 小时降水预警：`GET /weather`（传 `?force=true` 强制刷新）\n2. 修改灵宠设置：`PATCH /config`，支持字段：\n   - `skin`: `\"dsh-pet\"`（标准大肥鱼高清透明动图包，默认）| `\"whale-girl\"`（极简轻快 PNG 精灵图包）\n   - `roam_mode`: `\"roam\"`（全域自由漫游：可在左侧小窝 + 任意任务卡片顶部 + 屏幕边缘自由穿梭并去干活的 Agent 旁盯盘，默认）| `\"nest\"`（仅限左侧小窝）\n   - `sedentary_minutes`: 整数（久坐提醒间隔分钟，默认 45，设为 0 关闭）\n   - `water_minutes`: 整数（喝水提醒间隔分钟，默认 60，设为 0 关闭）\n   - `water_goal`: 整数（每日喝水目标杯数，默认 8）\n   - `festival_theme`: `\"auto\"`（默认，自动按公历/农历与个人生日换装）| `\"none\"`（关闭）| `\"christmas\"`（圣诞节）| `\"spring_festival\"`（新春）| `\"sakura\"`（樱花季）| `\"mid_autumn\"`（中秋节）| `\"halloween\"`（万圣节）| `\"birthday\"`（生日）\n   - `birthday_mmdd`: 个人生日 `\"MM-DD\"`（如 `\"05-20\"`，留空不启用）\n   - `weather_enabled`: true | false（免费实时天气与突变提醒）\n   - `weather_city`: 城市名（留空为自动定位，例 `\"深圳\"`、`\"上海\"`）\n   - `weather_fx_sync`: true | false（窗外真下雨/下雪时同步页面粒子氛围）\n   - `fullscreen_fx_enabled`: true | false（是否开启满屏飘落特效：红包/雪花/花瓣/雨滴等，关闭更省电）\n   - `sound_enabled`: true | false（提醒轻提示音）\n   - `voice_remind_enabled`: true | false（提醒时开口语音播报）\n   - `minimal_hud`: true | false（小窝顶部栏平时极简、悬停展开）\n   - `pomodoro_work_min` / `pomodoro_break_min`: 番茄专注/休息分钟数\n   - `desktop_notify`: true | false（系统桌面通知）\n   - `bubble_enabled`: true | false（自主冒泡对话）\n   - `quiet_when_sleeping`: true | false（睡觉时免打扰）\n   - `hide_in_undercover`: true | false（卧底模式自动隐藏）\n3. 触发灵宠动作：`POST /action`，传 `{\"action\": \"feed\" | \"drink_water\" | \"stretch_done\" | \"pat\" | \"play\" | \"sleep\" | \"wake\" | \"wander\" | \"go_home\" | \"say\", \"text\": \"可选自定义气泡话术\"}`\n4. 管理自定义定时提醒：\n   - 新增：`POST /reminders`，传 `{\"label\": \"提醒内容\", \"kind\": \"daily\" | \"once\" | \"interval\", \"time\": \"16:00\" 或 \"2026-12-25 16:00\", \"every_minutes\": 90}`\n   - 开关：`PATCH /reminders/{id}`，传 `{\"enabled\": true | false}`\n   - 删除：`DELETE /reminders/{id}`\n示例：`python -m zhongling.ctl plugin-call dafeiyu-pet PATCH /config --json '{\"sedentary_minutes\":45,\"water_minutes\":50}'`"
+  }
+}
