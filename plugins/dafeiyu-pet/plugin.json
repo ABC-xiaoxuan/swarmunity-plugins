@@ -2,7 +2,7 @@
   "id": "dafeiyu-pet",
   "name": "大肥鱼动态灵宠",
   "version": "1.8.0",
-  "author": "Swarmunity Community",
+  "author": "dongwangxing",
   "description": "基于 GitHub 现成开源标准大肥鱼素材的自主动态交互灵宠：支持自己去干饭、巡逻游动、打盹睡觉、撒娇互动、主动冒泡对话、久坐与喝水提醒、自定义定时提醒及 Agent 实时状态联动，内置双开源皮肤一键切换。",
   "homepage": "https://github.com/PC2005-cloud/dsh-pet",
   "frontend": {

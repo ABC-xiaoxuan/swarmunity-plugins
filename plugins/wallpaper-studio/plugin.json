@@ -2,7 +2,7 @@
   "id": "wallpaper-studio",
   "name": "背景壁纸工坊",
   "version": "1.0.0",
-  "author": "Swarmunity Community",
+  "author": "dongwangxing",
   "description": "自由更换与实时微调 Swarmunity 页面背景壁纸，内置 6 套零外网依赖氛围预设、本地壁纸库（支持动图）、网络图片 URL、毛玻璃透光与卧底模式自动隐藏。",
   "frontend": {
     "entry": "frontend/entry.js",
