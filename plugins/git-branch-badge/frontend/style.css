@@ -1,0 +1,126 @@
+/* Swarmunity Plugin: Git Branch Badge (git-branch-badge) standalone styles */
+
+.gbb-branch-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3.5px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-family: "Cascadia Code", "JetBrains Mono", Consolas, ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  flex: 0 1 auto;
+  min-width: 44px;
+  max-width: 132px;
+  overflow: hidden;
+  vertical-align: middle;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.gbb-branch-badge .gbb-ico {
+  width: 11.5px;
+  height: 11.5px;
+  flex-shrink: 0;
+}
+
+.gbb-branch-badge .gbb-branch-txt {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* Feature / non-default branches */
+.gbb-branch-badge[data-gbb-variant="feature"] {
+  color: var(--indigo);
+  background: var(--indigo-bg);
+  border-color: var(--indigo-border);
+}
+
+/* Detached HEAD */
+.gbb-branch-badge[data-gbb-variant="detached"] {
+  color: var(--amber);
+  background: var(--amber-bg);
+  border-color: var(--amber-border);
+}
+
+/* Worktree subtle dashed border */
+.gbb-branch-badge[data-gbb-worktree="1"] {
+  border-style: dashed;
+}
+
+/* Drawer interactive badge */
+.gbb-branch-badge.is-drawer {
+  appearance: none;
+  cursor: pointer;
+  max-width: 280px;
+  height: 22px;
+  padding: 0 8px;
+}
+
+.gbb-branch-badge.is-drawer:hover {
+  border-color: var(--border-strong);
+  filter: brightness(1.06);
+}
+
+/* Copied feedback */
+.gbb-branch-badge[data-copied="1"] {
+  color: var(--jade) !important;
+  background: var(--jade-bg) !important;
+  border-color: var(--jade-border) !important;
+}
+
+/* Mobile inbox card compact badge */
+.gbb-branch-badge.is-mobile-card {
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 5px;
+  font-size: 10.5px;
+  gap: 3px;
+  min-width: 36px;
+  max-width: 108px;
+}
+
+.gbb-branch-badge.is-mobile-card .gbb-ico {
+  width: 10px;
+  height: 10px;
+}
+
+/* Mobile session detail header badge */
+.m-chat-sub:has(.gbb-branch-badge.is-mobile-header) {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+}
+
+.gbb-branch-badge.is-mobile-header {
+  appearance: none;
+  cursor: pointer;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 5px;
+  font-size: 10.5px;
+  gap: 3px;
+  min-width: 40px;
+  max-width: 136px;
+  flex: 0 1 auto;
+}
+
+.gbb-branch-badge.is-mobile-header .gbb-ico {
+  width: 10px;
+  height: 10px;
+}
+
+/* Undercover mode calm palette */
+html[data-undercover="1"] .gbb-branch-badge {
+  color: var(--text-muted);
+  background: var(--bg-subtle);
+  border-color: var(--border);
+}

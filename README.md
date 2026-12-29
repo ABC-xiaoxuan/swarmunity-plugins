@@ -10,6 +10,7 @@
 | [`plugins/work-heatmap`](./plugins/work-heatmap) | 🟩 工作热力图 | `v1.4.1` | GitHub 经典 5 档绿格子工作热力图：汇总本地 Git 提交、历史对话记录与 Notion 工程流水，支持 16 周 / 半年 / 全年 52 周无滚动条视图、悬停速览、点击查看当天明细与代码变动统计、离线快照秒开与闲置自动释放内存 |
 | [`plugins/token-receipt`](./plugins/token-receipt) | 🧾 Token 小票与额度监控 | `v1.3.2` | 本地零耗四引擎（`agy` / `Codex` / `OpenCode` / `Kiro`）热敏纸与暗夜风格用量小票，支持多引擎实时剩余额度监控与离线兜底统计 |
 | [`plugins/wallpaper-studio`](./plugins/wallpaper-studio) | 🖼️ 背景壁纸工坊 | `v1.0.0` | 自由更换 Swarmunity 页面背景壁纸，内置 6 套零外网依赖氛围预设、本地壁纸上传（含动图）、网络 URL、遮罩与亮度微调及卧底模式自动隐藏 |
+| [`plugins/git-branch-badge`](./plugins/git-branch-badge) | 🌿 Git 分支徽标 | `v1.0.0` | 零子进程纯文件 I/O 实时解析会话目录的 Git 分支（支持普通仓库、斜杠分支、worktree、submodule 与 detached HEAD），支持 5 秒内存缓存、桌面端/手机端卡片与抽屉分级配色展示及一键复制 |
 
 ## 安装方式
 
@@ -18,7 +19,7 @@
 将 `plugins/<插件名>` 整个文件夹复制到你的 Swarmunity 根目录下的 `data/plugins/`，然后在 Swarmunity 顶栏点击 **⚙️ 设置 → 插件 → 重新加载插件**（或调用 `POST /api/plugins/reload`）即可生效：
 
 ```bash
-# 示例：安装全部 4 个插件
+# 示例：安装全部插件
 cp -R plugins/* /path/to/Swarmunity/data/plugins/
 ```
 

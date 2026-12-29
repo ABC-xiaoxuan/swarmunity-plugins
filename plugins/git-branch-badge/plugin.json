@@ -1,0 +1,14 @@
+{
+  "id": "git-branch-badge",
+  "name": "Git 分支徽标",
+  "version": "1.0.0",
+  "author": "dongwangxing",
+  "description": "纯文件 I/O 零子进程开销解析会话工作目录的 Git 分支（支持普通仓库、斜杠分支、worktree、submodule 与 detached HEAD），在桌面端和手机端的会话卡片与抽屉中展示分支徽标并支持一键复制。",
+  "frontend": {
+    "entry": "frontend/entry.js",
+    "style": "frontend/style.css"
+  },
+  "backend": {
+    "entry": "backend.py"
+  }
+}
