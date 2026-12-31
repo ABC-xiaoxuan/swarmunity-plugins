@@ -1,0 +1,12 @@
+{
+  "id": "newyear-spark",
+  "name": "元旦跨年彩蛋",
+  "version": "1.1.1",
+  "author": "dongwangxing",
+  "description": "精致克制、零后端依赖且极致省内存的元旦跨年彩蛋插件：顶栏动态年份新岁印章与轻悬停速览卡、零常驻显存/零 GC 环形缓冲多形态东方礼花、沉浸式 5 秒零点跨年仪式、Agent 完工微烟花联动、31 支新岁代码上上签（含 3 支典藏金箔签 + 心愿署名 + 2x 离线二维码明信片），待机 0% CPU / 0MB 画布显存，卧底模式 100% 隐身。",
+  "icon": "icon.svg",
+  "frontend": {
+    "entry": "frontend/entry.js",
+    "style": "frontend/style.css"
+  }
+}

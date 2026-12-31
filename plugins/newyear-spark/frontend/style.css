@@ -1,0 +1,1506 @@
+/* Swarmunity Plugin: newyear-spark (元旦跨年彩蛋) v1.1.1
+ * Dual-theme (Xuan Paper Light & Ink Obsidian Dark) · Eastern Dusk Sky · Collector Gold Foil Slips
+ * Zero scrollbars · Zero idle VRAM/rAF · Undercover 100% stealth · Desktop & Mobile (<=768px)
+ */
+
+:root,
+[data-theme="dark"] {
+  --nys-cinnabar: #d94c3c;
+  --nys-cinnabar-deep: #b32f21;
+  --nys-cinnabar-soft: rgba(217, 76, 60, 0.14);
+  --nys-cinnabar-border: rgba(217, 76, 60, 0.38);
+
+  --nys-gold: #e2b870;
+  --nys-gold-bright: #f4d89f;
+  --nys-gold-soft: rgba(212, 163, 89, 0.13);
+  --nys-gold-border: rgba(212, 163, 89, 0.34);
+
+  --nys-panel-bg: var(--bg-elev, #121721);
+  --nys-card-bg: var(--bg-card, #161c27);
+  --nys-input-bg: rgba(9, 13, 20, 0.56);
+  --nys-slip-bg: linear-gradient(166deg, #19202d 0%, #121722 100%);
+  --nys-slip-collector-bg: linear-gradient(158deg, #211d17 0%, #171822 52%, #1d1914 100%);
+  --nys-slip-border: rgba(226, 184, 112, 0.28);
+  --nys-slip-inner-border: rgba(226, 184, 112, 0.15);
+
+  --nys-sky-bg: linear-gradient(162deg, #0d1321 0%, #141d31 54%, #1a2236 100%);
+  --nys-sky-border: rgba(226, 184, 112, 0.28);
+
+  --nys-text: var(--text, #eef1f6);
+  --nys-text-soft: var(--text-soft, #b8c2d2);
+  --nys-text-muted: var(--text-muted, #7a879d);
+  --nys-border: var(--border, rgba(255, 255, 255, 0.085));
+  --nys-shadow: 0 22px 58px rgba(0, 0, 0, 0.56);
+}
+
+[data-theme="light"] {
+  --nys-cinnabar: #c93b2b;
+  --nys-cinnabar-deep: #a1291c;
+  --nys-cinnabar-soft: rgba(201, 59, 43, 0.09);
+  --nys-cinnabar-border: rgba(201, 59, 43, 0.28);
+
+  --nys-gold: #a77428;
+  --nys-gold-bright: #d4a359;
+  --nys-gold-soft: rgba(176, 126, 50, 0.11);
+  --nys-gold-border: rgba(176, 126, 50, 0.36);
+
+  --nys-panel-bg: var(--bg-elev, #fbf9f4);
+  --nys-card-bg: var(--bg-card, #ffffff);
+  --nys-input-bg: #fffdf8;
+  --nys-slip-bg: linear-gradient(168deg, #fffdf8 0%, #f7f0e2 100%);
+  --nys-slip-collector-bg: linear-gradient(156deg, #fffaf0 0%, #f8edd6 54%, #f3e4c3 100%);
+  --nys-slip-border: rgba(176, 126, 50, 0.34);
+  --nys-slip-inner-border: rgba(176, 126, 50, 0.20);
+
+  /* 青黛暮色渐变 — 温和融入宣纸浅色主题 */
+  --nys-sky-bg: linear-gradient(160deg, #1e2a3a 0%, #263547 52%, #2d3b4e 100%);
+  --nys-sky-border: rgba(176, 126, 50, 0.44);
+
+  --nys-text: var(--text, #181d26);
+  --nys-text-soft: var(--text-soft, #444f60);
+  --nys-text-muted: var(--text-muted, #737e92);
+  --nys-border: var(--border, rgba(24, 29, 38, 0.09));
+  --nys-shadow: 0 20px 48px rgba(24, 29, 38, 0.16);
+}
+
+/* ==================== Topbar Seasonal Seal Badge ==================== */
+.nys-topbar-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--nys-gold-border);
+  background: linear-gradient(135deg, var(--nys-cinnabar-soft), var(--nys-gold-soft));
+  color: var(--nys-text);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.nys-topbar-badge:hover {
+  transform: translateY(-0.5px);
+  border-color: var(--nys-cinnabar-border);
+  box-shadow: 0 2px 10px rgba(201, 59, 43, 0.18);
+}
+
+.nys-topbar-badge:active {
+  transform: scale(0.97);
+}
+
+.nys-topbar-badge.is-festival {
+  border-color: var(--nys-cinnabar-border);
+  background: linear-gradient(135deg, var(--nys-cinnabar-soft) 0%, rgba(212, 163, 89, 0.18) 100%);
+}
+
+.nys-topbar-badge.is-mobile {
+  height: 28px;
+  padding: 0 7px 0 6px;
+  gap: 4px;
+  font-size: 11px;
+}
+
+.nys-topbar-badge-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--nys-cinnabar);
+  flex-shrink: 0;
+}
+
+.nys-topbar-badge-year {
+  font-variant-numeric: tabular-nums;
+  color: var(--nys-text);
+}
+
+.nys-topbar-badge-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--nys-gold);
+  opacity: 0.85;
+}
+
+.nys-topbar-badge-tag {
+  color: var(--nys-cinnabar);
+  font-weight: 700;
+}
+
+.nys-topbar-badge.is-hidden {
+  display: none !important;
+}
+
+/* ==================== Topbar Hover Quick-Peek Card ==================== */
+.nys-hover-card {
+  position: fixed;
+  z-index: 10002;
+  width: 228px;
+  padding: 12px 13px;
+  border-radius: 13px;
+  background: var(--nys-panel-bg);
+  border: 1px solid var(--nys-gold-border);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+  color: var(--nys-text);
+  cursor: pointer;
+  animation: nys-peek-in 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="light"] .nys-hover-card {
+  box-shadow: 0 12px 28px rgba(24, 29, 38, 0.14);
+}
+
+@keyframes nys-peek-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.nys-hover-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--nys-gold);
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+
+.nys-hover-clock {
+  margin-top: 4px;
+  font-family: "Cascadia Code", "JetBrains Mono", ui-monospace, monospace;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--nys-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.nys-hover-clock.is-festival {
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  color: var(--nys-cinnabar);
+}
+
+.nys-hover-divider {
+  height: 1px;
+  margin: 9px 0 8px;
+  background: var(--nys-border);
+}
+
+.nys-hover-slip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--nys-text-soft);
+}
+
+.nys-hover-slip-name {
+  font-weight: 700;
+  color: var(--nys-text);
+}
+
+.nys-hover-rank {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1.5px 6px;
+  border-radius: 5px;
+  background: var(--nys-cinnabar-soft);
+  border: 1px solid var(--nys-cinnabar-border);
+  color: var(--nys-cinnabar);
+  flex-shrink: 0;
+}
+
+.nys-hover-rank.is-collector {
+  background: linear-gradient(135deg, rgba(212, 163, 89, 0.22), rgba(201, 59, 43, 0.14));
+  border-color: var(--nys-gold-border);
+  color: var(--nys-gold);
+}
+
+.nys-hover-hint {
+  font-size: 11.5px;
+  color: var(--nys-text-muted);
+}
+
+/* ==================== Fullscreen Fireworks & Gold Foil Canvas ==================== */
+.nys-fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 10018;
+  display: block;
+}
+
+/* ==================== Midnight Celebration Banner ==================== */
+.nys-banner {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10025;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 28px);
+  padding: 10px 18px 10px 13px;
+  border-radius: 999px;
+  background: var(--nys-panel-bg);
+  border: 1px solid var(--nys-gold-border);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.26);
+  color: var(--nys-text);
+  cursor: pointer;
+  animation: nys-banner-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.nys-banner.is-leaving {
+  animation: nys-banner-out 0.42s ease forwards;
+}
+
+.nys-banner-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: linear-gradient(145deg, var(--nys-cinnabar), var(--nys-cinnabar-deep));
+  color: #fcebc6;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.nys-banner-text {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@keyframes nys-banner-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+@keyframes nys-banner-out {
+  from {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -10px) scale(0.97);
+  }
+}
+
+/* ==================== Immersive Midnight Countdown & Zero-Hour Ceremony ==================== */
+/* Zero backdrop-filter blur on fullscreen layer for butter-smooth 60fps Canvas fireworks */
+.nys-ceremony-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10014;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 44%, rgba(16, 22, 36, 0.52) 0%, rgba(7, 10, 18, 0.78) 100%);
+  color: #f8f3e6;
+  user-select: none;
+  cursor: pointer;
+  animation: nys-fade-in 0.28s ease;
+}
+
+.nys-ceremony-overlay.is-reveal {
+  background: radial-gradient(circle at 50% 44%, rgba(16, 22, 36, 0.30) 0%, rgba(7, 10, 18, 0.56) 100%);
+  transition: background 0.65s ease;
+}
+
+.nys-ceremony-overlay.is-fading {
+  opacity: 0;
+  transition: opacity 0.65s ease;
+}
+
+.nys-ceremony-ring-wrap {
+  position: relative;
+  width: 196px;
+  height: 196px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nys-ceremony-halo {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242, 212, 155, 0.20) 0%, rgba(217, 76, 60, 0.06) 52%, transparent 72%);
+  pointer-events: none;
+}
+
+.nys-ceremony-ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.nys-ceremony-num {
+  position: relative;
+  font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  font-size: 92px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: #fcebc6;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 4px 32px rgba(242, 212, 155, 0.48);
+  animation: nys-tick-pop 0.92s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nys-ceremony-caption {
+  margin-top: 22px;
+  font-size: 13.5px;
+  letter-spacing: 0.24em;
+  color: rgba(248, 243, 230, 0.84);
+}
+
+.nys-ceremony-subhint {
+  margin-top: 14px;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: rgba(242, 212, 155, 0.56);
+}
+
+/* Zero-hour reveal emblem */
+.nys-reveal-crest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 26px 36px 24px;
+  border-radius: 18px;
+  background: rgba(14, 19, 30, 0.72);
+  border: 1px solid rgba(242, 212, 155, 0.36);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+  animation: nys-reveal-pop 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nys-reveal-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #d44435, #a92b1d);
+  border: 1px solid rgba(252, 235, 198, 0.42);
+  color: #fff6e3;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.nys-reveal-headline {
+  margin-top: 14px;
+  font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.15;
+  background: linear-gradient(180deg, #fff9ec 0%, #ebd094 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nys-reveal-wish {
+  margin-top: 10px;
+  font-size: 14.5px;
+  letter-spacing: 0.14em;
+  color: rgba(248, 243, 230, 0.88);
+}
+
+@keyframes nys-tick-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.76);
+  }
+  24% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 0.96;
+    transform: scale(1);
+  }
+}
+
+@keyframes nys-reveal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==================== Main Modal Shell (Zero Scrollbars, Zero Heavy Blur) ==================== */
+.nys-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10008;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(8, 11, 18, 0.56);
+  animation: nys-fade-in 0.16s ease;
+}
+
+[data-theme="light"] .nys-backdrop {
+  background: rgba(24, 29, 38, 0.34);
+}
+
+@keyframes nys-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.nys-modal {
+  position: relative;
+  width: 816px;
+  max-width: calc(100vw - 32px);
+  background: var(--nys-panel-bg);
+  color: var(--nys-text);
+  border: 1px solid var(--nys-gold-border);
+  border-radius: 18px;
+  box-shadow: var(--nys-shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: nys-modal-up 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes nys-modal-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.nys-modal::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--nys-cinnabar) 26%, var(--nys-gold-bright) 72%, transparent 100%);
+  opacity: 0.88;
+  pointer-events: none;
+}
+
+/* Header */
+.nys-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 18px 12px;
+  border-bottom: 1px solid var(--nys-border);
+}
+
+.nys-head-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.nys-head-seal {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(145deg, var(--nys-cinnabar), var(--nys-cinnabar-deep));
+  border: 1px solid rgba(252, 235, 198, 0.38);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fcebc6;
+  flex-shrink: 0;
+}
+
+.nys-head-titles {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.nys-head-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--nys-text);
+  white-space: nowrap;
+}
+
+.nys-head-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: var(--nys-cinnabar);
+  background: var(--nys-cinnabar-soft);
+  border: 1px solid var(--nys-cinnabar-border);
+  white-space: nowrap;
+}
+
+.nys-close-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--nys-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.nys-close-btn:hover {
+  background: var(--nys-gold-soft);
+  border-color: var(--nys-gold-border);
+  color: var(--nys-text);
+}
+
+/* Mobile-only Tab Switcher */
+.nys-mobile-tabs {
+  display: none;
+}
+
+/* Main 2-column body */
+.nys-body {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 16px;
+  padding: 15px 18px 16px;
+  align-items: stretch;
+}
+
+.nys-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* ==================== Left Column: Eastern Dusk Sky + Pyro Controls + Settings ==================== */
+.nys-sky {
+  position: relative;
+  height: 204px;
+  border-radius: 13px;
+  background: var(--nys-sky-bg);
+  border: 1px solid var(--nys-sky-border);
+  box-shadow: inset 0 0 0 1px rgba(244, 216, 159, 0.10);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px 14px;
+  cursor: crosshair;
+  user-select: none;
+  color: #f6f0e2;
+  transition: border-color 0.18s ease;
+}
+
+.nys-sky:hover {
+  border-color: var(--nys-gold-bright);
+}
+
+.nys-sky-scenery {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.nys-sky-corner {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-color: rgba(242, 212, 155, 0.42);
+  border-style: solid;
+  pointer-events: none;
+  z-index: 2;
+}
+.nys-sky-corner.tl { top: 8px; left: 8px; border-width: 1px 0 0 1px; }
+.nys-sky-corner.tr { top: 8px; right: 8px; border-width: 1px 1px 0 0; }
+.nys-sky-corner.bl { bottom: 8px; left: 8px; border-width: 0 0 1px 1px; }
+.nys-sky-corner.br { bottom: 8px; right: 8px; border-width: 0 1px 1px 0; }
+
+.nys-sky-kicker {
+  position: relative;
+  z-index: 2;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: rgba(244, 216, 159, 0.88);
+  margin-bottom: 3px;
+}
+
+.nys-sky-year {
+  position: relative;
+  z-index: 2;
+  font-family: "Songti SC", "STSong", Georgia, serif;
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.04;
+  background: linear-gradient(180deg, #fff9ec 0%, #e7bf74 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-variant-numeric: tabular-nums;
+}
+
+.nys-sky-clock {
+  position: relative;
+  z-index: 2;
+  margin-top: 7px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(242, 212, 155, 0.26);
+  font-family: "Cascadia Code", "JetBrains Mono", ui-monospace, monospace;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #fff6e0;
+  font-variant-numeric: tabular-nums;
+}
+
+.nys-sky-clock.is-festival-msg {
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: #fcebc6;
+}
+
+.nys-sky-sub {
+  position: relative;
+  z-index: 2;
+  margin-top: 8px;
+  font-size: 11px;
+  color: rgba(236, 228, 212, 0.72);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nys-sky-ripple {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(242, 212, 155, 0.88);
+  pointer-events: none;
+  z-index: 3;
+  animation: nys-ripple-out 0.62s ease-out forwards;
+}
+
+@keyframes nys-ripple-out {
+  from {
+    opacity: 0.92;
+    transform: scale(0.32);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3.2);
+  }
+}
+
+/* Pyro Morphology Selector Strip */
+.nys-pyro-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.nys-pyro-label {
+  font-size: 11.5px;
+  color: var(--nys-text-muted);
+  white-space: nowrap;
+}
+
+.nys-pyro-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nys-pyro-pill {
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid var(--nys-border);
+  background: var(--nys-card-bg);
+  color: var(--nys-text-soft);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.nys-pyro-pill:hover {
+  border-color: var(--nys-gold-border);
+  color: var(--nys-text);
+}
+
+.nys-pyro-pill.is-active {
+  border-color: var(--nys-cinnabar-border);
+  background: var(--nys-cinnabar-soft);
+  color: var(--nys-cinnabar);
+}
+
+/* Primary Action Buttons */
+.nys-firework-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.nys-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 35px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid var(--nys-border);
+  background: var(--nys-card-bg);
+  color: var(--nys-text);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.nys-btn:hover {
+  border-color: var(--nys-gold-border);
+  background: var(--nys-gold-soft);
+}
+
+.nys-btn:active {
+  transform: scale(0.98);
+}
+
+.nys-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.nys-btn-primary {
+  border-color: var(--nys-cinnabar);
+  background: linear-gradient(135deg, var(--nys-cinnabar) 0%, var(--nys-cinnabar-deep) 100%);
+  color: #fff9ef;
+  box-shadow: 0 4px 12px rgba(201, 59, 43, 0.22);
+}
+
+.nys-btn-primary:hover {
+  border-color: var(--nys-cinnabar);
+  background: linear-gradient(135deg, #dd4a39 0%, #b02d1e 100%);
+  box-shadow: 0 5px 15px rgba(201, 59, 43, 0.30);
+}
+
+.nys-btn-gold {
+  border-color: var(--nys-gold-border);
+  background: var(--nys-gold-soft);
+  color: var(--nys-text);
+}
+
+.nys-btn-gold:hover {
+  border-color: var(--nys-gold);
+}
+
+/* Breathable Grouped Mini Settings Card */
+.nys-settings-card {
+  border-radius: 12px;
+  border: 1px solid var(--nys-border);
+  background: var(--nys-card-bg);
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.nys-settings-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--nys-text-muted);
+  letter-spacing: 0.04em;
+}
+
+.nys-settings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 14px;
+}
+
+.nys-toggle-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--nys-text-soft);
+  cursor: pointer;
+  user-select: none;
+  padding: 2px 0;
+}
+
+.nys-toggle-item span:first-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nys-switch {
+  position: relative;
+  width: 30px;
+  height: 17px;
+  border-radius: 999px;
+  background: var(--nys-border);
+  border: 1px solid var(--nys-border);
+  flex-shrink: 0;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.nys-switch::after {
+  content: "";
+  position: absolute;
+  top: 1.5px;
+  left: 1.5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--nys-text-muted);
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+
+.nys-switch.is-on {
+  background: var(--nys-cinnabar);
+  border-color: var(--nys-cinnabar);
+}
+
+.nys-switch.is-on::after {
+  transform: translateX(13px);
+  background: #fff9ef;
+}
+
+/* ==================== Right Column: New Year Code Fortune Slip + Wish Input ==================== */
+.nys-slip-stage {
+  position: relative;
+  flex: 1;
+  border-radius: 14px;
+  background: var(--nys-slip-bg);
+  border: 1px solid var(--nys-slip-border);
+  padding: 15px 18px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  min-height: 344px;
+}
+
+.nys-slip-stage::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 9px;
+  border: 1px solid var(--nys-slip-inner-border);
+  pointer-events: none;
+}
+
+/* Rare Collector Gold Foil Slip Styling */
+.nys-slip-stage.is-collector {
+  background: var(--nys-slip-collector-bg);
+  border-color: var(--nys-gold-bright);
+  box-shadow: inset 0 0 28px rgba(212, 163, 89, 0.14), 0 4px 18px rgba(212, 163, 89, 0.14);
+}
+
+.nys-slip-stage.is-collector::before {
+  border-color: rgba(212, 163, 89, 0.45);
+}
+
+.nys-slip-stage.is-collector::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(115deg, transparent 42%, rgba(252, 235, 198, 0.18) 50%, transparent 58%);
+  transform: translateX(-60%);
+  animation: nys-collector-sheen 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes nys-collector-sheen {
+  0%, 100% { transform: translateX(-55%); }
+  50% { transform: translateX(55%); }
+}
+
+.nys-slip-stage.is-shaking {
+  animation: nys-slip-shake 0.46s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes nys-slip-shake {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  16% { transform: translateY(-2px) rotate(-1.3deg); }
+  34% { transform: translateY(2px) rotate(1.3deg); }
+  54% { transform: translateY(-1px) rotate(-0.8deg); }
+  74% { transform: translateY(1px) rotate(0.5deg); }
+}
+
+.nys-slip-rise {
+  animation: nys-slip-rise-in 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes nys-slip-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nys-slip-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.nys-slip-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--nys-text-muted);
+  letter-spacing: 0.08em;
+}
+
+.nys-slip-index {
+  color: var(--nys-gold);
+  font-weight: 600;
+}
+
+.nys-slip-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nys-collector-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1.5px 7px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #c99238, #9c6a1f);
+  color: #fff8e8;
+  letter-spacing: 0.08em;
+}
+
+.nys-slip-first-tag {
+  font-size: 10.5px;
+  padding: 1.5px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--nys-gold-border);
+  background: var(--nys-gold-soft);
+  color: var(--nys-gold);
+  font-weight: 600;
+}
+
+.nys-slip-return-btn {
+  border: none;
+  background: transparent;
+  color: var(--nys-gold);
+  font-size: 11px;
+  cursor: pointer;
+  padding: 2px 4px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.nys-slip-return-btn:hover {
+  color: var(--nys-cinnabar);
+}
+
+.nys-slip-main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 8px 0 6px;
+}
+
+.nys-slip-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.nys-slip-kicker {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--nys-gold);
+  margin-bottom: 3px;
+}
+
+.nys-slip-title {
+  font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.18;
+  color: var(--nys-text);
+  margin: 0;
+}
+
+.nys-slip-verse {
+  margin: 9px 0 0;
+  font-size: 13px;
+  line-height: 1.62;
+  color: var(--nys-text-soft);
+}
+
+.nys-rank-seal {
+  width: 44px;
+  min-height: 106px;
+  padding: 8px 0;
+  border-radius: 8px;
+  background: linear-gradient(180deg, var(--nys-cinnabar) 0%, var(--nys-cinnabar-deep) 100%);
+  border: 1px solid rgba(252, 235, 198, 0.36);
+  box-shadow: 0 6px 16px rgba(201, 59, 43, 0.24);
+  color: #fff6e5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  flex-shrink: 0;
+}
+
+.nys-rank-seal.is-gold-rank {
+  background: linear-gradient(180deg, #c9923d 0%, #96661f 100%);
+  box-shadow: 0 6px 16px rgba(176, 126, 50, 0.24);
+}
+
+.nys-rank-seal.is-collector-rank {
+  background: linear-gradient(180deg, #d7a348 0%, #b3422b 58%, #91291c 100%);
+  border-color: rgba(255, 240, 200, 0.65);
+  box-shadow: 0 6px 20px rgba(212, 163, 89, 0.34);
+  font-size: 14.5px;
+  letter-spacing: 0.14em;
+}
+
+.nys-slip-divider {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 7px;
+  color: var(--nys-gold);
+  opacity: 0.6;
+}
+
+.nys-slip-divider::before,
+.nys-slip-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+.nys-yiji {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nys-yiji-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12.5px;
+  color: var(--nys-text-soft);
+}
+
+.nys-yiji-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.nys-yiji-badge.is-yi {
+  background: var(--nys-cinnabar-soft);
+  border: 1px solid var(--nys-cinnabar-border);
+  color: var(--nys-cinnabar);
+}
+
+.nys-yiji-badge.is-ji {
+  background: var(--nys-gold-soft);
+  border: 1px solid var(--nys-gold-border);
+  color: var(--nys-text-soft);
+}
+
+.nys-slip-wish-line {
+  position: relative;
+  z-index: 1;
+  margin-top: 8px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: var(--nys-gold-soft);
+  border-left: 2px solid var(--nys-gold);
+  font-size: 12px;
+  color: var(--nys-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nys-slip-foot {
+  position: relative;
+  z-index: 1;
+  margin-top: 9px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--nys-slip-inner-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--nys-text-muted);
+  letter-spacing: 0.06em;
+}
+
+/* Sealed state */
+.nys-slip-sealed {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+  gap: 9px;
+}
+
+.nys-sealed-emblem {
+  width: 58px;
+  height: 58px;
+  border-radius: 15px;
+  background: linear-gradient(145deg, var(--nys-cinnabar-soft), var(--nys-gold-soft));
+  border: 1px solid var(--nys-gold-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--nys-cinnabar);
+}
+
+.nys-sealed-title {
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--nys-text);
+}
+
+.nys-sealed-desc {
+  font-size: 12.5px;
+  color: var(--nys-text-muted);
+  max-width: 268px;
+  line-height: 1.55;
+}
+
+/* Compact Optional Wish / Signature Input */
+.nys-wish-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.nys-wish-input {
+  width: 100%;
+  height: 33px;
+  padding: 0 30px 0 11px;
+  border-radius: 9px;
+  border: 1px solid var(--nys-border);
+  background: var(--nys-input-bg);
+  color: var(--nys-text);
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.nys-wish-input::placeholder {
+  color: var(--nys-text-muted);
+}
+
+.nys-wish-input:focus {
+  border-color: var(--nys-gold-border);
+  box-shadow: 0 0 0 2px var(--nys-gold-soft);
+}
+
+.nys-wish-clear {
+  position: absolute;
+  right: 6px;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--nys-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.nys-wish-clear:hover {
+  color: var(--nys-text);
+  background: var(--nys-gold-soft);
+}
+
+/* Fortune Actions Row */
+.nys-slip-actions {
+  display: grid;
+  grid-template-columns: 1.05fr 1.1fr 0.95fr;
+  gap: 8px;
+}
+
+/* SettingsPanel inside Swarmunity Settings Modal */
+.nys-plugin-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nys-plugin-settings-acts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ==================== Mobile Responsive (<= 768px) ==================== */
+@media (max-width: 768px) {
+  .nys-hover-card {
+    display: none !important;
+  }
+
+  .nys-backdrop {
+    padding: 10px;
+    align-items: center;
+  }
+
+  .nys-modal {
+    width: 100%;
+    max-width: 372px;
+    border-radius: 16px;
+  }
+
+  .nys-head {
+    padding: 11px 14px 10px;
+  }
+
+  .nys-head-title {
+    font-size: 14px;
+  }
+
+  .nys-mobile-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 10px 14px 0;
+  }
+
+  .nys-mobile-tab {
+    height: 32px;
+    border-radius: 9px;
+    border: 1px solid var(--nys-border);
+    background: var(--nys-card-bg);
+    color: var(--nys-text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: all 0.15s ease;
+  }
+
+  .nys-mobile-tab.is-active {
+    border-color: var(--nys-cinnabar-border);
+    background: var(--nys-cinnabar-soft);
+    color: var(--nys-cinnabar);
+  }
+
+  .nys-body {
+    display: block;
+    padding: 11px 14px 13px;
+  }
+
+  .nys-col.is-mobile-hidden {
+    display: none;
+  }
+
+  .nys-sky {
+    height: 186px;
+  }
+
+  .nys-sky-year {
+    font-size: 32px;
+  }
+
+  .nys-sky-clock {
+    font-size: 15.5px;
+  }
+
+  .nys-pyro-pill {
+    padding: 0 7px;
+    font-size: 10.5px;
+  }
+
+  .nys-slip-stage {
+    min-height: 316px;
+    padding: 14px 15px 12px;
+  }
+
+  .nys-slip-title {
+    font-size: 27px;
+  }
+
+  .nys-rank-seal {
+    width: 38px;
+    min-height: 96px;
+    font-size: 14.5px;
+  }
+
+  .nys-slip-actions {
+    grid-template-columns: 1fr 1.1fr 0.95fr;
+    gap: 6px;
+  }
+
+  .nys-btn {
+    height: 34px;
+    padding: 0 7px;
+    font-size: 11.5px;
+  }
+
+  .nys-settings-grid {
+    gap: 7px 10px;
+  }
+
+  .nys-toggle-item {
+    font-size: 11.5px;
+  }
+
+  .nys-banner {
+    top: 56px;
+    padding: 8px 14px 8px 11px;
+  }
+
+  .nys-banner-text {
+    font-size: 12.5px;
+  }
+
+  .nys-reveal-crest {
+    padding: 20px 22px 18px;
+    margin: 0 16px;
+  }
+
+  .nys-reveal-headline {
+    font-size: 30px;
+  }
+
+  .nys-reveal-wish {
+    font-size: 13px;
+  }
+}
+
+/* ==================== Reduced Motion Accessibility & Battery Saver ==================== */
+@media (prefers-reduced-motion: reduce) {
+  .nys-slip-stage.is-collector::after,
+  .nys-slip-stage.is-shaking,
+  .nys-slip-rise,
+  .nys-ceremony-num,
+  .nys-sky-ripple,
+  .nys-modal,
+  .nys-hover-card,
+  .nys-banner {
+    animation: none !important;
+  }
+}

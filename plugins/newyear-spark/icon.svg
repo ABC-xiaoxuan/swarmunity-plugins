@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="nys-seal-bg" x1="16" y1="10" x2="112" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D44636"/>
+      <stop offset="55%" stop-color="#C03425"/>
+      <stop offset="100%" stop-color="#9A2418"/>
+    </linearGradient>
+    <linearGradient id="nys-gold-line" x1="28" y1="22" x2="104" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCEBC6"/>
+      <stop offset="55%" stop-color="#E4BC74"/>
+      <stop offset="100%" stop-color="#C99648"/>
+    </linearGradient>
+    <radialGradient id="nys-burst-glow" cx="68" cy="54" r="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF2D2" stop-opacity="0.34"/>
+      <stop offset="65%" stop-color="#E4BC74" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#E4BC74" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Warm cinnabar seal body -->
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#nys-seal-bg)"/>
+  <!-- Double hairline champagne-gold inner seal border -->
+  <rect x="14.5" y="14.5" width="99" height="99" rx="22" stroke="url(#nys-gold-line)" stroke-width="1.6" stroke-opacity="0.72"/>
+  <rect x="19" y="19" width="90" height="90" rx="18" stroke="#FCEBC6" stroke-width="0.75" stroke-opacity="0.32"/>
+
+  <!-- Subtle radial aura behind firework -->
+  <circle cx="68" cy="54" r="36" fill="url(#nys-burst-glow)"/>
+
+  <!-- Fine-line chrysanthemum firework / starlight burst -->
+  <g stroke="url(#nys-gold-line)" stroke-linecap="round">
+    <!-- Primary 8 fine rays -->
+    <line x1="68" y1="27" x2="68" y2="41" stroke-width="2.1"/>
+    <line x1="68" y1="67" x2="68" y2="79" stroke-width="1.8"/>
+    <line x1="41" y1="54" x2="55" y2="54" stroke-width="1.9"/>
+    <line x1="81" y1="54" x2="95" y2="54" stroke-width="2.1"/>
+
+    <line x1="49" y1="35" x2="58.5" y2="44.5" stroke-width="1.8"/>
+    <line x1="77.5" y1="63.5" x2="86.5" y2="72.5" stroke-width="1.7"/>
+    <line x1="87" y1="35" x2="77.5" y2="44.5" stroke-width="2"/>
+    <line x1="58.5" y1="63.5" x2="49.5" y2="72.5" stroke-width="1.7"/>
+
+    <!-- Secondary delicate outer filigree rays -->
+    <line x1="58" y1="30.5" x2="62" y2="39.5" stroke-width="1.2" stroke-opacity="0.78"/>
+    <line x1="78" y1="30.5" x2="74" y2="39.5" stroke-width="1.2" stroke-opacity="0.78"/>
+    <line x1="91.5" y1="44" x2="82.5" y2="48" stroke-width="1.2" stroke-opacity="0.78"/>
+    <line x1="91.5" y1="64" x2="82.5" y2="60" stroke-width="1.2" stroke-opacity="0.78"/>
+    <line x1="44.5" y1="44" x2="53.5" y2="48" stroke-width="1.2" stroke-opacity="0.78"/>
+    <line x1="44.5" y1="64" x2="53.5" y2="60" stroke-width="1.2" stroke-opacity="0.78"/>
+  </g>
+
+  <!-- Central 4-point star emblem -->
+  <path d="M68 43.5L70.8 51.2L78.5 54L70.8 56.8L68 64.5L65.2 56.8L57.5 54L65.2 51.2L68 43.5Z" fill="#FCEBC6"/>
+
+  <!-- Delicate companion sparkle (bottom-left balance) -->
+  <path d="M36 74L37.4 77.6L41 79L37.4 80.4L36 84L34.6 80.4L31 79L34.6 77.6L36 74Z" fill="#E9C683" fill-opacity="0.92"/>
+  <circle cx="95" cy="30" r="1.8" fill="#FCEBC6" fill-opacity="0.9"/>
+  <circle cx="38" cy="38" r="1.4" fill="#E9C683" fill-opacity="0.75"/>
+  <circle cx="93" cy="78" r="1.5" fill="#E9C683" fill-opacity="0.8"/>
+
+  <!-- Minimal Eastern horizon arc & seal base line -->
+  <path d="M31 94C44 87.5 84 87.5 97 94" stroke="url(#nys-gold-line)" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.85"/>
+  <line x1="47" y1="100.5" x2="81" y2="100.5" stroke="#FCEBC6" stroke-width="1.1" stroke-linecap="round" stroke-opacity="0.5"/>
+</svg>
