@@ -6,9 +6,10 @@
 
 | 插件目录 | 名称 | 版本 | 核心亮点 |
 | --- | --- | --- | --- |
+| [`plugins/coding-journal`](./plugins/coding-journal) | 📓 AI 编程漫游手帐 | `v1.3.0` | 本地零隐私上传的全引擎（`agy` / `Codex` / `Claude Code` / `OpenCode` / `Kiro` / `Pi` / `Gemini CLI` / `Cursor` / `Copilot`）AI 编程漫游手帐：4 套手帐画风 × 白昼/暗夜双主题、7 页可视化纪念卡片、已删会话本地增量账本、实时脱敏（含助理名）、全页离线二维码与 2x 高清 PNG / 竖版长图 / 离线 HTML 纪念册导出 |
 | [`plugins/dafeiyu-pet`](./plugins/dafeiyu-pet) | 🐟 大肥鱼动态灵宠 | `v1.8.0` | 基于 100% MIT 现成开源大肥鱼素材的动态交互灵宠：支持干饭/喝水/小憩/全域漫游/爬任务卡/番茄钟/久坐提醒、6 套公历+农历自动换装节日主题、免费实时天气卡片与 7 种全页气象背景、独立开关满屏飘落特效，内置 2 分钟无操作静止省电态与零毛玻璃低耗渲染 |
-| [`plugins/work-heatmap`](./plugins/work-heatmap) | 🟩 工作热力图 | `v1.4.1` | GitHub 经典 5 档绿格子工作热力图：汇总本地 Git 提交、历史对话记录与 Notion 工程流水，支持 16 周 / 半年 / 全年 52 周无滚动条视图、悬停速览、点击查看当天明细与代码变动统计、离线快照秒开与闲置自动释放内存 |
-| [`plugins/token-receipt`](./plugins/token-receipt) | 🧾 Token 小票与额度监控 | `v1.3.2` | 本地零耗四引擎（`agy` / `Codex` / `OpenCode` / `Kiro`）热敏纸与暗夜风格用量小票，支持多引擎实时剩余额度监控与离线兜底统计 |
+| [`plugins/work-heatmap`](./plugins/work-heatmap) | 🟩 工作热力图 | `v1.4.3` | GitHub 经典 5 档绿格子工作热力图：汇总本地 Git 提交、历史对话记录（含流式 `.jsonl.zst` 与归档会话）与 Notion 工程流水，支持 16 周 / 半年 / 全年 52 周无滚动条视图、悬停速览、点击查看当天明细与代码变动统计、离线快照秒开与闲置自动释放内存 |
+| [`plugins/token-receipt`](./plugins/token-receipt) | 🧾 Token 小票与额度监控 | `v1.3.3` | 本地零耗多引擎（`agy` / `Codex` / `OpenCode` / `Kiro` 等，支持流式 `.jsonl.zst` 与 `archived_sessions`）热敏纸与暗夜风格用量小票，支持多引擎实时剩余额度监控与离线兜底统计 |
 | [`plugins/wallpaper-studio`](./plugins/wallpaper-studio) | 🖼️ 背景壁纸工坊 | `v1.0.0` | 自由更换 Swarmunity 页面背景壁纸，内置 6 套零外网依赖氛围预设、本地壁纸上传（含动图）、网络 URL、遮罩与亮度微调及卧底模式自动隐藏 |
 | [`plugins/git-branch-badge`](./plugins/git-branch-badge) | 🌿 Git 分支徽标 | `v1.0.0` | 零子进程纯文件 I/O 实时解析会话目录的 Git 分支（支持普通仓库、斜杠分支、worktree、submodule 与 detached HEAD），支持 5 秒内存缓存、桌面端/手机端卡片与抽屉分级配色展示及一键复制 |
 

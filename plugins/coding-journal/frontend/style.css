@@ -1,0 +1,2237 @@
+/* Swarmunity Plugin: AI 编程漫游手帐 (coding-journal) v1.3.0
+ * Editorial Stationery Aesthetic · 4 Distinct Themes (xuan / atlas / gouache / riso) x Day/Night · Offline QR · Mask Mode
+ * Zero external CDN, zero backdrop-filter blur, zero scrollbars inside card, low memory footprint.
+ */
+
+.cj-nav-icon {
+  display: inline-block;
+  vertical-align: -2px;
+  flex-shrink: 0;
+}
+
+html.cj-modal-open #root {
+  z-index: 9600 !important;
+}
+
+/* ==================== Deep Vignette Backdrop (No expensive blur) ==================== */
+.cj-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background: radial-gradient(circle at 50% 45%, rgba(18, 22, 28, 0.72), rgba(10, 12, 16, 0.88));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.cj-shell {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+
+/* ==================== Compact Top Control Bar ==================== */
+.cj-topbar {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  z-index: 12;
+}
+
+.cj-pill-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(20, 24, 33, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.34);
+}
+
+.cj-pill {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: rgba(241, 244, 249, 0.8);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  line-height: 1.3;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cj-pill:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.cj-pill.is-active {
+  background: #f5f1e6;
+  color: #182334;
+  font-weight: 700;
+}
+
+.cj-pill.is-mask-on {
+  background: #3d7a5a;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.cj-pill-standalone {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(20, 24, 33, 0.92);
+  color: rgba(241, 244, 249, 0.88);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  line-height: 1.3;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.34);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cj-pill-standalone:hover {
+  background: rgba(36, 42, 56, 0.96);
+  color: #ffffff;
+}
+
+.cj-pill-standalone.is-active {
+  background: #f5f1e6;
+  color: #182334;
+  border-color: #f5f1e6;
+}
+
+.cj-pill-standalone.is-mask-on {
+  background: #3d7a5a;
+  color: #ffffff;
+  border-color: #4f9470;
+}
+
+/* Range Dropdown */
+.cj-range-wrap {
+  position: relative;
+}
+
+.cj-range-caret {
+  font-size: 10px;
+  opacity: 0.72;
+  margin-left: 1px;
+}
+
+.cj-range-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 118px;
+  background: #1a202c;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 11px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+  z-index: 30;
+}
+
+.cj-range-opt {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: rgba(241, 245, 249, 0.86);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 7px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.cj-range-opt:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.cj-range-opt.is-selected {
+  background: rgba(245, 241, 230, 0.16);
+  color: #f5f1e6;
+  font-weight: 700;
+}
+
+.cj-pill-icon-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(20, 24, 33, 0.92);
+  color: #eef2f6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.15s ease;
+}
+
+.cj-pill-icon-btn:hover {
+  background: rgba(44, 52, 68, 0.96);
+}
+
+.cj-pill-icon-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Subtle progress capsule */
+.cj-progress-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(20, 26, 38, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e6ecf5;
+  font-size: 11.5px;
+  transition: opacity 0.3s ease;
+}
+
+.cj-progress-bar.is-done {
+  opacity: 0;
+  pointer-events: none;
+  height: 0;
+  padding: 0 12px;
+  border-width: 0;
+  overflow: hidden;
+}
+
+.cj-spinner {
+  width: 11px;
+  height: 11px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #f2c230;
+  border-radius: 50%;
+  animation: cj-spin 0.8s linear infinite;
+}
+
+@keyframes cj-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ==================== Card Stage & Navigation ==================== */
+.cj-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.cj-nav-arrow {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(20, 24, 34, 0.88);
+  color: #f5f7fa;
+  font-size: 19px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.14s ease, background-color 0.14s ease, opacity 0.14s ease;
+}
+
+.cj-nav-arrow:hover:not(:disabled) {
+  background: rgba(46, 54, 72, 0.96);
+  transform: scale(1.06);
+}
+
+.cj-nav-arrow:disabled {
+  opacity: 0.26;
+  cursor: not-allowed;
+}
+
+/* ==================== Base Journal Card ==================== */
+.cj-card {
+  --cj-paper: #f7f4ec;
+  --cj-paper-alt: #fbf9f3;
+  --cj-ink: #1f2622;
+  --cj-ink-soft: #5c665f;
+  --cj-accent: #527361;
+  --cj-accent-2: #b83b2a;
+  --cj-accent-3: #c49a52;
+  --cj-border: #9aa994;
+  --cj-border-soft: rgba(154, 169, 148, 0.38);
+  --cj-track: rgba(90, 110, 96, 0.14);
+  --cj-chip-bg: rgba(82, 115, 97, 0.1);
+  --cj-heat-0: rgba(90, 110, 96, 0.1);
+  --cj-heat-1: #cde0d0;
+  --cj-heat-2: #90ba9c;
+  --cj-heat-3: #528868;
+  --cj-heat-4: #2a5c44;
+  --cj-tape-a: rgba(156, 180, 152, 0.62);
+  --cj-tape-b: rgba(206, 182, 148, 0.56);
+  --cj-stamp-ink: #b83b2a;
+  --cj-stamp-inner: rgba(184, 59, 42, 0.72);
+  --cj-stamp-bg: rgba(184, 59, 42, 0.04);
+  --cj-stamp-radius: 3px;
+  --cj-night-illus-glow: rgba(210, 224, 210, 0.1);
+  --cj-card-shadow: 0 24px 60px rgba(0, 0, 0, 0.52), 0 3px 10px rgba(0, 0, 0, 0.24);
+  --cj-title-font: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+
+  position: relative;
+  width: 454px;
+  height: 626px;
+  max-width: calc(100vw - 24px);
+  border-radius: 15px;
+  background-color: var(--cj-paper);
+  color: var(--cj-ink);
+  box-shadow: var(--cj-card-shadow);
+  padding: 16px 20px 13px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ==================== THEME 1: XUAN (宣纸水彩 · 古籍书格) ==================== */
+.cj-card.theme-xuan.mode-day {
+  --cj-paper: #f6f2e8;
+  --cj-paper-alt: #faf7ef;
+  --cj-ink: #1e2722;
+  --cj-ink-soft: #5c6960;
+  --cj-accent: #476e5b;
+  --cj-accent-2: #b53a2a;
+  --cj-accent-3: #46617a;
+  --cj-border: #8fa38c;
+  --cj-border-soft: rgba(143, 163, 140, 0.44);
+  --cj-track: rgba(71, 110, 91, 0.13);
+  --cj-chip-bg: rgba(71, 110, 91, 0.09);
+  --cj-heat-0: rgba(120, 140, 124, 0.11);
+  --cj-heat-1: #cce0d2;
+  --cj-heat-2: #8bb59a;
+  --cj-heat-3: #4c8267;
+  --cj-heat-4: #24513c;
+  --cj-tape-a: rgba(154, 178, 152, 0.58);
+  --cj-tape-b: rgba(198, 178, 146, 0.52);
+  --cj-stamp-ink: #b53a2a;
+  --cj-stamp-inner: rgba(181, 58, 42, 0.68);
+  --cj-stamp-bg: rgba(181, 58, 42, 0.035);
+  --cj-stamp-radius: 3px;
+  --cj-title-font: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  background-image:
+    repeating-linear-gradient(125deg, rgba(160, 148, 122, 0.045) 0 1px, transparent 1px 7px),
+    linear-gradient(to right, rgba(140, 158, 138, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(140, 158, 138, 0.16) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px, 24px 24px;
+}
+
+.cj-card.theme-xuan.mode-night {
+  --cj-paper: #121b18;
+  --cj-paper-alt: #182520;
+  --cj-ink: #eaece6;
+  --cj-ink-soft: #97ad9f;
+  --cj-accent: #7ab898;
+  --cj-accent-2: #e06b58;
+  --cj-accent-3: #7ea8cc;
+  --cj-border: #466153;
+  --cj-border-soft: rgba(122, 184, 152, 0.28);
+  --cj-track: rgba(122, 184, 152, 0.14);
+  --cj-chip-bg: rgba(122, 184, 152, 0.12);
+  --cj-heat-0: rgba(122, 184, 152, 0.1);
+  --cj-heat-1: #234236;
+  --cj-heat-2: #386a55;
+  --cj-heat-3: #599b7e;
+  --cj-heat-4: #92d4b4;
+  --cj-tape-a: rgba(112, 158, 132, 0.34);
+  --cj-tape-b: rgba(164, 146, 114, 0.3);
+  --cj-stamp-ink: #e57968;
+  --cj-stamp-inner: rgba(229, 121, 104, 0.65);
+  --cj-stamp-bg: rgba(229, 121, 104, 0.06);
+  --cj-stamp-radius: 3px;
+  --cj-night-illus-glow: rgba(190, 214, 198, 0.12);
+  --cj-title-font: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  background-image:
+    repeating-linear-gradient(125deg, rgba(160, 196, 174, 0.03) 0 1px, transparent 1px 8px),
+    linear-gradient(to right, rgba(128, 170, 148, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(128, 170, 148, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px, 24px 24px;
+}
+
+/* ==================== THEME 2: ATLAS (星海航志 · 铜版星图) ==================== */
+.cj-card.theme-atlas.mode-day {
+  --cj-paper: #f3e9d3;
+  --cj-paper-alt: #f8f0df;
+  --cj-ink: #162a45;
+  --cj-ink-soft: #5c513d;
+  --cj-accent: #1c3d66;
+  --cj-accent-2: #a87a32;
+  --cj-accent-3: #6e5430;
+  --cj-border: #ad8d56;
+  --cj-border-soft: rgba(173, 141, 86, 0.45);
+  --cj-track: rgba(28, 61, 102, 0.12);
+  --cj-chip-bg: rgba(173, 141, 86, 0.14);
+  --cj-heat-0: rgba(152, 126, 82, 0.12);
+  --cj-heat-1: #dccba2;
+  --cj-heat-2: #b59254;
+  --cj-heat-3: #4b6d94;
+  --cj-heat-4: #183459;
+  --cj-tape-a: rgba(196, 168, 114, 0.56);
+  --cj-tape-b: rgba(132, 152, 176, 0.42);
+  --cj-stamp-ink: #1c3d66;
+  --cj-stamp-inner: #a87a32;
+  --cj-stamp-bg: rgba(28, 61, 102, 0.04);
+  --cj-stamp-radius: 999px;
+  --cj-title-font: "Songti SC", "Baskerville", Georgia, serif;
+  border-radius: 10px;
+  background-image:
+    radial-gradient(circle at 50% 42%, transparent 29%, rgba(173, 141, 86, 0.16) 29.3%, transparent 29.8%),
+    radial-gradient(circle at 50% 42%, transparent 51%, rgba(173, 141, 86, 0.13) 51.3%, transparent 51.8%),
+    radial-gradient(circle at 50% 42%, transparent 72%, rgba(28, 61, 102, 0.08) 72.3%, transparent 72.8%),
+    linear-gradient(to right, rgba(173, 141, 86, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(173, 141, 86, 0.07) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+.cj-card.theme-atlas.mode-night {
+  --cj-paper: #0f1828;
+  --cj-paper-alt: #162236;
+  --cj-ink: #f0e5cf;
+  --cj-ink-soft: #9cb0ca;
+  --cj-accent: #d4ae64;
+  --cj-accent-2: #6ea4de;
+  --cj-accent-3: #c49c54;
+  --cj-border: #78623d;
+  --cj-border-soft: rgba(212, 174, 100, 0.3);
+  --cj-track: rgba(212, 174, 100, 0.14);
+  --cj-chip-bg: rgba(212, 174, 100, 0.13);
+  --cj-heat-0: rgba(212, 174, 100, 0.1);
+  --cj-heat-1: #233857;
+  --cj-heat-2: #3b5f8f;
+  --cj-heat-3: #9d824b;
+  --cj-heat-4: #e2c078;
+  --cj-tape-a: rgba(188, 152, 88, 0.32);
+  --cj-tape-b: rgba(102, 148, 200, 0.28);
+  --cj-stamp-ink: #d4ae64;
+  --cj-stamp-inner: rgba(110, 164, 222, 0.72);
+  --cj-stamp-bg: rgba(212, 174, 100, 0.06);
+  --cj-stamp-radius: 999px;
+  --cj-night-illus-glow: rgba(218, 194, 144, 0.13);
+  --cj-title-font: "Songti SC", "Baskerville", Georgia, serif;
+  border-radius: 10px;
+  background-image:
+    radial-gradient(circle at 50% 42%, transparent 29%, rgba(212, 174, 100, 0.11) 29.3%, transparent 29.8%),
+    radial-gradient(circle at 50% 42%, transparent 51%, rgba(212, 174, 100, 0.08) 51.3%, transparent 51.8%),
+    linear-gradient(to right, rgba(212, 174, 100, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 174, 100, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+/* ==================== THEME 3: GOUACHE (治愈手帐 · 暖棉点阵) ==================== */
+.cj-card.theme-gouache.mode-day {
+  --cj-paper: #faf3e5;
+  --cj-paper-alt: #fffdf7;
+  --cj-ink: #473324;
+  --cj-ink-soft: #7f6a56;
+  --cj-accent: #638e62;
+  --cj-accent-2: #d66f53;
+  --cj-accent-3: #d8a344;
+  --cj-border: #d5c3a6;
+  --cj-border-soft: rgba(184, 158, 124, 0.36);
+  --cj-track: rgba(99, 142, 98, 0.14);
+  --cj-chip-bg: rgba(99, 142, 98, 0.12);
+  --cj-heat-0: rgba(180, 160, 132, 0.14);
+  --cj-heat-1: #dbe9d1;
+  --cj-heat-2: #a9cc9a;
+  --cj-heat-3: #72a36c;
+  --cj-heat-4: #477846;
+  --cj-tape-a: rgba(164, 200, 160, 0.72);
+  --cj-tape-b: rgba(240, 174, 152, 0.72);
+  --cj-stamp-ink: #c65d43;
+  --cj-stamp-inner: rgba(198, 93, 67, 0.65);
+  --cj-stamp-bg: rgba(214, 111, 83, 0.045);
+  --cj-stamp-radius: 6px;
+  --cj-title-font: "PingFang SC", "Hiragino Maru Gothic ProN", "Microsoft YaHei", sans-serif;
+  border-radius: 20px;
+  background-image: radial-gradient(rgba(166, 144, 112, 0.34) 1.15px, transparent 1.15px);
+  background-size: 15px 15px;
+}
+
+.cj-card.theme-gouache.mode-night {
+  --cj-paper: #1e1915;
+  --cj-paper-alt: #28211c;
+  --cj-ink: #f4eadb;
+  --cj-ink-soft: #b8a490;
+  --cj-accent: #8dc087;
+  --cj-accent-2: #ec8d72;
+  --cj-accent-3: #e8be68;
+  --cj-border: #59483b;
+  --cj-border-soft: rgba(218, 186, 150, 0.24);
+  --cj-track: rgba(141, 192, 135, 0.14);
+  --cj-chip-bg: rgba(141, 192, 135, 0.14);
+  --cj-heat-0: rgba(190, 166, 140, 0.11);
+  --cj-heat-1: #364734;
+  --cj-heat-2: #52734e;
+  --cj-heat-3: #77a372;
+  --cj-heat-4: #a8d4a0;
+  --cj-tape-a: rgba(132, 174, 128, 0.38);
+  --cj-tape-b: rgba(220, 146, 122, 0.38);
+  --cj-stamp-ink: #ec8d72;
+  --cj-stamp-inner: rgba(236, 141, 114, 0.65);
+  --cj-stamp-bg: rgba(236, 141, 114, 0.06);
+  --cj-stamp-radius: 6px;
+  --cj-night-illus-glow: rgba(232, 206, 170, 0.13);
+  --cj-title-font: "PingFang SC", "Hiragino Maru Gothic ProN", "Microsoft YaHei", sans-serif;
+  border-radius: 20px;
+  background-image: radial-gradient(rgba(220, 194, 162, 0.15) 1.05px, transparent 1.05px);
+  background-size: 15px 15px;
+}
+
+/* ==================== THEME 4: RISO (Riso 独立刊 · 双色错位硬影) ==================== */
+.cj-card.theme-riso.mode-day {
+  --cj-paper: #f4f1e6;
+  --cj-paper-alt: #faf8f0;
+  --cj-ink: #162236;
+  --cj-ink-soft: #4a586d;
+  --cj-accent: #1d4fd4;
+  --cj-accent-2: #ef4b33;
+  --cj-accent-3: #e8b318;
+  --cj-border: #1d4fd4;
+  --cj-border-soft: rgba(29, 79, 212, 0.34);
+  --cj-track: rgba(29, 79, 212, 0.12);
+  --cj-chip-bg: rgba(232, 179, 24, 0.18);
+  --cj-heat-0: rgba(22, 34, 54, 0.09);
+  --cj-heat-1: #f5df8c;
+  --cj-heat-2: #f4997a;
+  --cj-heat-3: #5b81e2;
+  --cj-heat-4: #1d4fd4;
+  --cj-tape-a: rgba(232, 179, 24, 0.72);
+  --cj-tape-b: rgba(239, 75, 51, 0.62);
+  --cj-stamp-ink: #ef4b33;
+  --cj-stamp-inner: rgba(29, 79, 212, 0.72);
+  --cj-stamp-bg: rgba(239, 75, 51, 0.045);
+  --cj-stamp-radius: 2px;
+  --cj-title-font: "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  border-radius: 6px;
+  background-image:
+    radial-gradient(rgba(22, 34, 54, 0.1) 0.75px, transparent 0.75px),
+    linear-gradient(to right, rgba(29, 79, 212, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 79, 212, 0.065) 1px, transparent 1px);
+  background-size: 9px 9px, 27px 27px, 27px 27px;
+}
+
+.cj-card.theme-riso.mode-night {
+  --cj-paper: #101726;
+  --cj-paper-alt: #172136;
+  --cj-ink: #f3f0e5;
+  --cj-ink-soft: #9aa8bf;
+  --cj-accent: #5e8eff;
+  --cj-accent-2: #ff6952;
+  --cj-accent-3: #f6cd44;
+  --cj-border: #5e8eff;
+  --cj-border-soft: rgba(94, 142, 255, 0.36);
+  --cj-track: rgba(94, 142, 255, 0.16);
+  --cj-chip-bg: rgba(246, 205, 68, 0.14);
+  --cj-heat-0: rgba(140, 165, 215, 0.11);
+  --cj-heat-1: #3b4b75;
+  --cj-heat-2: #5278d9;
+  --cj-heat-3: #e86b56;
+  --cj-heat-4: #f6cd44;
+  --cj-tape-a: rgba(246, 205, 68, 0.42);
+  --cj-tape-b: rgba(255, 105, 82, 0.42);
+  --cj-stamp-ink: #ff6952;
+  --cj-stamp-inner: rgba(94, 142, 255, 0.72);
+  --cj-stamp-bg: rgba(255, 105, 82, 0.07);
+  --cj-stamp-radius: 2px;
+  --cj-night-illus-glow: rgba(180, 204, 248, 0.12);
+  --cj-title-font: "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  border-radius: 6px;
+  background-image:
+    radial-gradient(rgba(140, 175, 245, 0.1) 0.75px, transparent 0.75px),
+    linear-gradient(to right, rgba(94, 142, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(94, 142, 255, 0.07) 1px, transparent 1px);
+  background-size: 9px 9px, 27px 27px, 27px 27px;
+}
+
+/* ==================== Decorative Frames & Corner Art ==================== */
+.cj-card-frame {
+  position: absolute;
+  inset: 10px;
+  border-radius: 10px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.theme-xuan .cj-card-frame {
+  border: 1.2px solid var(--cj-border);
+  box-shadow: inset 0 0 0 3px var(--cj-paper), inset 0 0 0 4px var(--cj-border-soft);
+  border-radius: 8px;
+}
+
+.theme-atlas .cj-card-frame {
+  inset: 9px;
+  border: 1.5px solid var(--cj-border);
+  box-shadow: inset 0 0 0 3px var(--cj-paper), inset 0 0 0 4.5px var(--cj-accent);
+  border-radius: 4px;
+  opacity: 0.82;
+}
+
+.theme-gouache .cj-card-frame {
+  display: none;
+}
+
+.theme-riso .cj-card-frame {
+  inset: 11px;
+  border: 1.5px solid var(--cj-accent);
+  box-shadow: 3px 3px 0 rgba(239, 75, 51, 0.42);
+  border-radius: 2px;
+}
+.theme-riso.mode-night .cj-card-frame {
+  box-shadow: 3px 3px 0 rgba(255, 105, 82, 0.42);
+}
+
+.cj-theme-ornaments {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ==================== Card Header & Page Badge ==================== */
+.cj-card-head {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 3px;
+  min-height: 24px;
+}
+
+.cj-kicker {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--cj-ink-soft);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.theme-gouache .cj-kicker {
+  background: linear-gradient(90deg, rgba(238, 223, 194, 0.88), rgba(244, 232, 206, 0.78));
+  padding: 3px 12px 3px 10px;
+  border-radius: 2px;
+  color: #543f2d;
+  transform: rotate(-1.2deg);
+  clip-path: polygon(2% 0, 98% 0, 100% 28%, 97% 55%, 100% 82%, 98% 100%, 2% 100%, 0 76%, 3% 48%, 0 20%);
+  box-shadow: 0 2px 5px rgba(70, 50, 34, 0.08);
+}
+.theme-gouache.mode-night .cj-kicker {
+  background: rgba(94, 77, 62, 0.72);
+  color: #f0e4d2;
+}
+
+.theme-riso .cj-kicker {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  font-weight: 700;
+  color: var(--cj-accent);
+}
+
+/* Style-specific Page Number Badge */
+.cj-page-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.theme-xuan .cj-page-badge {
+  position: absolute;
+  right: 8px;
+  top: -18px;
+  width: 28px;
+  height: 44px;
+  background: linear-gradient(180deg, #839a83 0%, #647c67 100%);
+  color: #f9f7f1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 6px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
+  font-family: var(--cj-title-font);
+}
+.theme-xuan.mode-night .cj-page-badge {
+  background: linear-gradient(180deg, #4b745f 0%, #345444 100%);
+}
+
+.theme-atlas .cj-page-badge {
+  position: relative;
+  padding: 4px 12px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #dfc58e 0%, #b59150 100%);
+  color: #241b0e;
+  border: 1px solid #826431;
+  font-family: Georgia, serif;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 248, 224, 0.55);
+}
+.theme-atlas .cj-page-badge::before,
+.theme-atlas .cj-page-badge::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #6c5024;
+  transform: translateY(-50%);
+}
+.theme-atlas .cj-page-badge::before { left: 4px; }
+.theme-atlas .cj-page-badge::after { right: 4px; }
+
+.theme-gouache .cj-page-badge {
+  position: absolute;
+  right: 6px;
+  top: -18px;
+  width: 32px;
+  height: 44px;
+  background: linear-gradient(180deg, #d8b284 0%, #bf9261 100%);
+  color: #463222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 6px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  box-shadow: 0 3px 7px rgba(70, 50, 34, 0.16);
+}
+
+.theme-riso .cj-page-badge {
+  padding: 4px 10px;
+  background: var(--cj-accent-2);
+  color: #ffffff;
+  border-radius: 2px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 800;
+  box-shadow: 2px 2px 0 var(--cj-ink);
+}
+
+/* ==================== Card Title & Stationery Ornament Divider ==================== */
+.cj-page-title {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  font-family: var(--cj-title-font);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+  margin: 2px 0 0;
+  color: var(--cj-ink);
+}
+
+.theme-riso .cj-page-title {
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.cj-title-ornament {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 14px;
+  margin: 2px 0 7px;
+  color: var(--cj-border);
+}
+
+.cj-title-ornament svg {
+  width: 230px;
+  height: 14px;
+  display: block;
+}
+
+.cj-page-body {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* ==================== Real Torn Washi Tape (No stiff 2px bars!) ==================== */
+.cj-tape {
+  position: absolute;
+  width: 58px;
+  height: 16px;
+  pointer-events: none;
+  z-index: 5;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.24) 0 3px,
+      transparent 3px 6px
+    ),
+    var(--cj-tape-a);
+  clip-path: polygon(
+    4% 0, 96% 0, 100% 18%, 95% 36%, 100% 54%, 95% 74%, 100% 92%, 96% 100%,
+    4% 100%, 0 84%, 5% 64%, 0 46%, 5% 26%, 0 10%
+  );
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.09);
+}
+
+.cj-tape.is-b {
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.22) 0 3px,
+      transparent 3px 6px
+    ),
+    var(--cj-tape-b);
+}
+
+.cj-tape-tl {
+  top: -6px;
+  left: -12px;
+  transform: rotate(-24deg);
+}
+
+.cj-tape-tr {
+  top: -6px;
+  right: -12px;
+  transform: rotate(22deg);
+}
+
+.cj-tape-br {
+  bottom: -6px;
+  right: -12px;
+  transform: rotate(18deg);
+}
+
+.cj-tape-mini {
+  width: 44px;
+  height: 12px;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+}
+
+/* ==================== Hero Frame (Page 1: Full Vertical Rhythm, Zero Empty Gap) ==================== */
+.cj-hero-box {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: var(--cj-paper-alt);
+  border: 1.2px solid var(--cj-border);
+  border-radius: 10px;
+  padding: 13px 14px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.045);
+}
+
+.theme-xuan .cj-hero-box {
+  background: rgba(250, 247, 239, 0.72);
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 3px var(--cj-paper), inset 0 0 0 4px var(--cj-border-soft), 0 4px 14px rgba(34, 48, 38, 0.05);
+}
+.theme-xuan.mode-night .cj-hero-box {
+  background: rgba(24, 37, 32, 0.84);
+}
+
+.theme-atlas .cj-hero-box {
+  border-width: 1.4px;
+  border-color: var(--cj-border);
+  box-shadow: inset 0 0 0 3px var(--cj-paper), inset 0 0 0 4.2px var(--cj-border-soft), 0 5px 16px rgba(20, 34, 56, 0.08);
+  border-radius: 4px;
+}
+
+.theme-gouache .cj-hero-box {
+  border: 1px solid rgba(213, 195, 166, 0.45);
+  border-radius: 16px;
+  box-shadow: 0 8px 22px rgba(71, 51, 36, 0.09), 0 1px 3px rgba(71, 51, 36, 0.06);
+  padding: 14px 14px 10px;
+}
+.theme-gouache.mode-night .cj-hero-box {
+  border-color: rgba(218, 186, 150, 0.16);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+}
+
+/* Signature Riso Dual-Color Offset Hard Shadow Frame */
+.theme-riso .cj-hero-box {
+  border: 1.8px solid var(--cj-accent);
+  border-radius: 2px;
+  box-shadow: 4px 4px 0 var(--cj-accent-2);
+}
+
+.cj-hero-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.cj-hero-metric {
+  font-family: var(--cj-title-font);
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.18;
+  color: var(--cj-ink);
+}
+
+.cj-hero-sub {
+  font-size: 11.8px;
+  color: var(--cj-ink-soft);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* ==================== Illustration Paper-Blend (Zero Hard White Box!) ==================== */
+.cj-illus-wrap {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  margin-top: 2px;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+/* Day Mode: multiply directly onto paper + true edge-reaching feathered radial mask (50% 50% = exact box edge) */
+.cj-card.mode-day .cj-illus-cover,
+.cj-card.mode-day .cj-illus-emblem {
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 66%, rgba(0, 0, 0, 0.72) 85%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 66%, rgba(0, 0, 0, 0.72) 85%, transparent 100%);
+}
+
+/* Night Mode: dark warm soft vignette underplate + smooth radial feathering to 0% at edges, ZERO bright rectangle! */
+.cj-card.mode-night .cj-illus-wrap {
+  background: radial-gradient(ellipse 48% 48% at 50% 50%, var(--cj-night-illus-glow) 35%, transparent 96%);
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.cj-card.mode-night .cj-illus-cover,
+.cj-card.mode-night .cj-illus-emblem {
+  filter: brightness(0.73) contrast(1.06) saturate(1.05) sepia(0.11);
+  -webkit-mask-image: radial-gradient(ellipse 49% 49% at 50% 50%, #000 44%, rgba(0, 0, 0, 0.56) 72%, transparent 99%);
+  mask-image: radial-gradient(ellipse 49% 49% at 50% 50%, #000 44%, rgba(0, 0, 0, 0.56) 72%, transparent 99%);
+}
+
+.cj-illus-cover {
+  width: 100%;
+  height: 100%;
+  max-height: 206px;
+  object-fit: cover;
+  display: block;
+}
+
+.cj-illus-emblem {
+  width: 184px;
+  height: 132px;
+  object-fit: contain;
+  display: block;
+}
+
+/* ==================== Dual Ticket / Sticky-Note Cards (Page 1, 4, 6 Bottom) ==================== */
+.cj-duo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.cj-mini-ticket {
+  position: relative;
+  background: var(--cj-paper-alt);
+  border: 1px solid var(--cj-border-soft);
+  border-radius: 8px;
+  padding: 11px 10px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.065), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+/* Ticket tear notches on left/right sides */
+.cj-mini-ticket::before,
+.cj-mini-ticket::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cj-paper);
+  transform: translateY(-50%);
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* Xuan: subtle stationery slip + top torn washi tape + faint dashed crease */
+.theme-xuan .cj-mini-ticket {
+  border-radius: 4px;
+  border: 1px solid var(--cj-border-soft);
+  background-image: linear-gradient(to bottom, transparent 48%, rgba(143, 163, 140, 0.14) 49%, transparent 50%);
+}
+.theme-xuan .cj-mini-ticket::before {
+  opacity: 1;
+  top: -6px;
+  left: 50%;
+  width: 44px;
+  height: 11px;
+  border-radius: 0;
+  transform: translateX(-50%) rotate(-1.8deg);
+  background:
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.25) 0 3px, transparent 3px 6px),
+    var(--cj-tape-a);
+  clip-path: polygon(4% 0, 96% 0, 100% 25%, 95% 55%, 100% 85%, 96% 100%, 4% 100%, 0 75%, 5% 45%, 0 15%);
+}
+.theme-xuan .cj-mini-ticket:last-child::before {
+  transform: translateX(-50%) rotate(1.6deg);
+}
+
+/* Atlas: vintage maritime ticket stub with left/right semicircular cutouts + dashed line */
+.theme-atlas .cj-mini-ticket {
+  border: 1.2px dashed var(--cj-border);
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(20, 34, 56, 0.08);
+}
+.theme-atlas .cj-mini-ticket::before {
+  opacity: 1;
+  left: -5.5px;
+  border-right: 1.2px dashed var(--cj-border);
+}
+.theme-atlas .cj-mini-ticket::after {
+  opacity: 1;
+  right: -5.5px;
+  border-left: 1.2px dashed var(--cj-border);
+}
+
+/* Gouache: pastel tilted torn sticky notes with paper shadow */
+.theme-gouache.mode-day .cj-mini-ticket:first-child {
+  background: linear-gradient(180deg, #faebb0 0%, #f6e197 100%);
+  border: none;
+  border-radius: 6px;
+  transform: rotate(-1.5deg);
+  box-shadow: 0 6px 14px rgba(102, 74, 34, 0.12);
+}
+.theme-gouache.mode-day .cj-mini-ticket:last-child {
+  background: linear-gradient(180deg, #d6e9cc 0%, #c6dfba 100%);
+  border: none;
+  border-radius: 6px;
+  transform: rotate(1.4deg);
+  box-shadow: 0 6px 14px rgba(56, 86, 54, 0.12);
+}
+.theme-gouache.mode-night .cj-mini-ticket:first-child {
+  background: #382f1f;
+  border: 1px solid rgba(232, 190, 104, 0.3);
+  border-radius: 6px;
+  transform: rotate(-1.2deg);
+}
+.theme-gouache.mode-night .cj-mini-ticket:last-child {
+  background: #233224;
+  border: 1px solid rgba(141, 192, 135, 0.3);
+  border-radius: 6px;
+  transform: rotate(1.2deg);
+}
+.theme-gouache .cj-mini-ticket::before {
+  opacity: 1;
+  top: -5px;
+  left: 50%;
+  width: 38px;
+  height: 10px;
+  border-radius: 0;
+  transform: translateX(-50%) rotate(2deg);
+  background: var(--cj-tape-b);
+  clip-path: polygon(5% 0, 95% 0, 100% 35%, 94% 70%, 100% 100%, 5% 100%, 0 65%, 6% 30%);
+}
+.theme-gouache .cj-mini-ticket:last-child::before {
+  background: var(--cj-tape-a);
+  transform: translateX(-50%) rotate(-2deg);
+}
+
+/* Riso: bold mustard + cobalt cinema stubs with semicircular cutouts & 4px hard offset shadow */
+.theme-riso .cj-mini-ticket {
+  border-radius: 3px;
+  border: 1.6px solid var(--cj-ink);
+  box-shadow: 3px 3px 0 var(--cj-accent-2);
+}
+.theme-riso .cj-mini-ticket::before {
+  opacity: 1;
+  left: -6px;
+  border-right: 1.6px solid var(--cj-ink);
+}
+.theme-riso .cj-mini-ticket::after {
+  opacity: 1;
+  right: -6px;
+  border-left: 1.6px solid var(--cj-ink);
+}
+.theme-riso .cj-mini-ticket:first-child {
+  background: #f2c332;
+  color: #162236;
+}
+.theme-riso .cj-mini-ticket:first-child .cj-ticket-lbl {
+  color: #3d3110;
+}
+.theme-riso .cj-mini-ticket:last-child {
+  background: #1d4fd4;
+  color: #ffffff;
+  box-shadow: 3px 3px 0 var(--cj-accent-3);
+}
+.theme-riso .cj-mini-ticket:last-child .cj-ticket-lbl {
+  color: rgba(255, 255, 255, 0.86);
+}
+.theme-riso.mode-night .cj-mini-ticket {
+  border-color: var(--cj-accent);
+}
+.theme-riso.mode-night .cj-mini-ticket::before {
+  border-right-color: var(--cj-accent);
+}
+.theme-riso.mode-night .cj-mini-ticket::after {
+  border-left-color: var(--cj-accent);
+}
+
+.cj-ticket-lbl {
+  font-size: 10.8px;
+  color: var(--cj-ink-soft);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.cj-ticket-val {
+  font-family: var(--cj-title-font);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+/* ==================== Footer Bar: Hollow Double-Line Stamp (Left) + Offline QR (Right) ==================== */
+.cj-stamp-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 2px;
+  min-height: 28px;
+}
+
+.cj-footer-row {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 2px;
+  flex-shrink: 0;
+  min-height: 46px;
+}
+
+.cj-qr-corner {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.cj-qr-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 1px;
+  line-height: 1.22;
+}
+
+.cj-qr-caption {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--cj-ink-soft);
+  letter-spacing: 0.04em;
+}
+
+.cj-qr-host {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--cj-ink-soft);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.02em;
+}
+
+.cj-qr-frame {
+  width: 46px;
+  height: 46px;
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1px solid var(--cj-border);
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.theme-atlas .cj-qr-frame {
+  border-radius: 4px;
+}
+
+.theme-gouache .cj-qr-frame {
+  border-radius: 6px;
+}
+
+.theme-riso .cj-qr-frame {
+  border-radius: 2px;
+  border-width: 1.2px;
+}
+
+.cj-qr-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cj-stamp {
+  position: relative;
+  font-size: 9.8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 5px 12px;
+  border-radius: var(--cj-stamp-radius);
+  color: var(--cj-stamp-ink);
+  background: var(--cj-stamp-bg);
+  border: 1.5px solid var(--cj-stamp-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transform: rotate(-1.5deg);
+  opacity: 0.92;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.cj-stamp::after {
+  content: "";
+  position: absolute;
+  inset: 2.5px;
+  border: 0.75px solid var(--cj-stamp-inner);
+  border-radius: calc(var(--cj-stamp-radius) - 1px);
+  pointer-events: none;
+}
+
+.theme-atlas .cj-stamp {
+  padding: 5px 16px;
+  transform: rotate(-1.2deg);
+}
+.theme-atlas .cj-stamp::after {
+  border-radius: 999px;
+}
+
+.theme-gouache .cj-stamp {
+  transform: rotate(-1.5deg);
+}
+
+.theme-riso .cj-stamp {
+  transform: rotate(-2.2deg);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.08em;
+}
+.theme-riso .cj-stamp::after {
+  border-style: dashed;
+}
+
+.cj-stamp-lock {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+/* ==================== Content Tickets (Pages 2 / 3 / 6) ==================== */
+.cj-section-sub {
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--cj-ink-soft);
+  margin-top: -6px;
+  letter-spacing: 0.03em;
+}
+
+.cj-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cj-stack.is-compact {
+  gap: 4px;
+}
+
+.cj-stack.is-compact .cj-row-card {
+  padding: 4.5px 10px;
+  gap: 2.5px;
+}
+
+.cj-stack.is-compact .cj-row-name {
+  font-size: 11.8px;
+}
+
+.cj-stack.is-compact .cj-row-val {
+  font-size: 11.4px;
+}
+
+.cj-stack.is-compact .cj-bar-track {
+  height: 4.5px;
+}
+
+.cj-stack.is-compact .cj-row-meta {
+  font-size: 9.4px;
+  padding-top: 1px;
+}
+
+.cj-engine-grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.cj-engine-grid2 .cj-row-card {
+  padding: 6px 8px;
+  gap: 3px;
+}
+
+.cj-engine-grid2 .cj-row-name {
+  font-size: 11.4px;
+}
+
+.cj-engine-grid2 .cj-row-val {
+  font-size: 10.8px;
+}
+
+.cj-engine-grid2 .cj-bar-track {
+  height: 5px;
+}
+
+.cj-engine-grid2 .cj-row-meta {
+  font-size: 9.3px;
+}
+
+/* Ticket-style Row Card */
+.cj-row-card {
+  position: relative;
+  background: var(--cj-paper-alt);
+  border: 1px solid var(--cj-border-soft);
+  border-radius: 9px;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.theme-xuan .cj-row-card {
+  border-radius: 5px;
+  border-left: 3px solid var(--cj-accent);
+}
+
+.theme-atlas .cj-row-card {
+  border-radius: 4px;
+  border: 1px solid var(--cj-border-soft);
+  box-shadow: inset 0 0 0 2px var(--cj-paper), inset 0 0 0 3px rgba(173, 141, 86, 0.16);
+}
+
+.theme-gouache .cj-row-card {
+  border-radius: 12px;
+  border: 1px dashed var(--cj-border);
+  box-shadow: 0 4px 10px rgba(71, 51, 36, 0.06);
+}
+
+.theme-riso .cj-row-card {
+  border: 1.5px solid var(--cj-accent);
+  border-radius: 2px;
+  box-shadow: 3px 3px 0 var(--cj-accent-2);
+}
+
+.cj-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cj-row-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cj-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Postage-stamp rank badge */
+.cj-rank-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background: var(--cj-chip-bg);
+  border: 1px dashed var(--cj-accent);
+  color: var(--cj-accent);
+  font-size: 10.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.cj-rank-num.is-top1 {
+  background: var(--cj-accent-2);
+  border-style: solid;
+  border-color: var(--cj-accent-2);
+  color: #ffffff;
+}
+
+.cj-badge {
+  font-size: 9.8px;
+  font-weight: 700;
+  padding: 1.5px 6px;
+  border-radius: 4px;
+  background: var(--cj-chip-bg);
+  border: 1px solid var(--cj-border-soft);
+  color: var(--cj-accent);
+  flex-shrink: 0;
+}
+
+.cj-badge.is-primary {
+  background: transparent;
+  border: 1.2px solid var(--cj-accent-2);
+  color: var(--cj-accent-2);
+}
+
+.cj-row-val {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cj-ink);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.cj-bar-track {
+  width: 100%;
+  height: 6.5px;
+  border-radius: 999px;
+  background: var(--cj-track);
+  overflow: hidden;
+}
+
+.cj-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--cj-accent);
+  transition: width 0.3s ease;
+}
+
+.cj-bar-fill.c1 { background: var(--cj-accent); }
+.cj-bar-fill.c2 { background: var(--cj-accent-2); }
+.cj-bar-fill.c3 { background: var(--cj-accent-3); }
+.cj-bar-fill.c4 { background: var(--cj-ink-soft); }
+.cj-bar-fill.c5 { background: #6b7fd7; }
+.cj-bar-fill.c6 { background: #3f9c88; }
+
+.cj-row-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--cj-ink-soft);
+  padding-top: 2px;
+  border-top: 1px dashed var(--cj-border-soft);
+}
+
+/* Highlight Ticket Callout Strip */
+.cj-callout {
+  position: relative;
+  background: var(--cj-chip-bg);
+  border: 1.2px dashed var(--cj-border);
+  border-radius: 9px;
+  padding: 7.5px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.theme-riso .cj-callout {
+  border-style: solid;
+  border-width: 1.5px;
+  border-color: var(--cj-accent);
+  border-radius: 2px;
+  box-shadow: 3px 3px 0 var(--cj-accent-3);
+}
+
+.cj-callout-main {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--cj-ink);
+}
+
+.cj-callout-sub {
+  font-size: 10.8px;
+  color: var(--cj-ink-soft);
+}
+
+/* ==================== Page 4: 24h Celestial / Stationery Clock ==================== */
+.cj-clock-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.cj-clock-svg {
+  width: 198px;
+  height: 198px;
+  display: block;
+}
+
+.cj-quad-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.cj-quad-chip {
+  background: var(--cj-paper-alt);
+  border: 1px solid var(--cj-border-soft);
+  border-radius: 8px;
+  padding: 5px 4px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.035);
+}
+
+.theme-riso .cj-quad-chip {
+  border: 1.4px solid var(--cj-accent);
+  border-radius: 2px;
+  box-shadow: 2px 2px 0 var(--cj-accent-3);
+}
+
+.cj-quad-lbl {
+  font-size: 10.8px;
+  font-weight: 700;
+  color: var(--cj-ink);
+}
+
+.cj-quad-hrs {
+  font-size: 9px;
+  color: var(--cj-ink-soft);
+}
+
+.cj-quad-pct {
+  font-size: 12.2px;
+  font-weight: 800;
+  color: var(--cj-accent);
+  margin-top: 1px;
+}
+
+/* Vintage Postage-Stamp Persona Badge Card */
+.cj-persona-card {
+  position: relative;
+  background: var(--cj-paper-alt);
+  border: 1.2px dashed var(--cj-border);
+  border-radius: 10px;
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.045);
+}
+
+.theme-riso .cj-persona-card {
+  border-style: solid;
+  border-width: 1.5px;
+  border-color: var(--cj-accent);
+  border-radius: 2px;
+  box-shadow: 3px 3px 0 var(--cj-accent-2);
+}
+
+.cj-persona-stamp {
+  position: relative;
+  padding: 5px 11px;
+  border-radius: 4px;
+  background: var(--cj-stamp-bg);
+  border: 1.5px solid var(--cj-accent-2);
+  color: var(--cj-accent-2);
+  font-family: var(--cj-title-font);
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transform: rotate(-2deg);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cj-persona-stamp::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 0.75px dashed var(--cj-accent-2);
+  border-radius: 2px;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.cj-persona-desc {
+  font-size: 11.2px;
+  color: var(--cj-ink-soft);
+  line-height: 1.42;
+}
+
+/* ==================== Page 5: Tear-Off Calendar Sticker & Proportional Weekday Bars ==================== */
+.cj-cal-box {
+  position: relative;
+  background: var(--cj-paper-alt);
+  border: 1px solid var(--cj-border-soft);
+  border-radius: 10px;
+  padding: 11px 11px 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.055);
+}
+
+.theme-riso .cj-cal-box {
+  border: 1.5px solid var(--cj-accent);
+  border-radius: 2px;
+  box-shadow: 4px 4px 0 var(--cj-accent-3);
+}
+
+/* Subtle tear-off ring binder holes at top of calendar card */
+.cj-cal-holes {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 24px;
+  pointer-events: none;
+}
+
+.cj-cal-hole {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--cj-paper);
+  border: 1px solid var(--cj-border-soft);
+}
+
+.cj-cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.8px;
+  color: var(--cj-ink-soft);
+  margin-bottom: 6px;
+}
+
+.cj-cal-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.cj-cal-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.cj-cal-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Weekday Proportional Bar Chart (Fixed Track Height so ratios are crystal-clear!) */
+.cj-wd-wrap {
+  position: relative;
+  background: var(--cj-paper-alt);
+  border: 1px solid var(--cj-border-soft);
+  border-radius: 10px;
+  padding: 8px 10px 7px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.045);
+}
+
+.theme-riso .cj-wd-wrap {
+  border: 1.5px solid var(--cj-accent);
+  border-radius: 2px;
+  box-shadow: 4px 4px 0 var(--cj-accent-2);
+}
+
+.cj-wd-bars {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  align-items: end;
+  padding-top: 2px;
+}
+
+/* Faint 50% horizontal guide line */
+.cj-wd-bars::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 48px;
+  border-top: 1px dashed var(--cj-border-soft);
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.cj-wd-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  position: relative;
+  z-index: 1;
+}
+
+.cj-wd-val {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--cj-ink-soft);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.cj-wd-col.is-peak .cj-wd-val {
+  color: var(--cj-accent-2);
+  font-weight: 800;
+}
+
+.cj-wd-track {
+  width: 22px;
+  height: 50px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-radius: 5px 5px 3px 3px;
+  background: var(--cj-track);
+  padding: 2px 2px 0;
+  box-sizing: border-box;
+}
+
+.cj-wd-bar {
+  width: 100%;
+  border-radius: 4px 4px 2px 2px;
+  background: var(--cj-accent);
+  transition: height 0.25s ease;
+}
+
+.cj-wd-bar.is-peak {
+  background: var(--cj-accent-2);
+  box-shadow: 0 -1px 6px rgba(184, 59, 42, 0.22);
+}
+
+.cj-wd-lbl {
+  font-size: 10px;
+  color: var(--cj-ink-soft);
+  font-weight: 600;
+}
+
+.cj-wd-col.is-peak .cj-wd-lbl {
+  color: var(--cj-accent-2);
+  font-weight: 800;
+}
+
+/* ==================== Page 7: Back Cover (Lined Letter Paper + Postage Stamps) ==================== */
+.cj-back-emblem {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: -2px;
+}
+
+/* Hand-letter ruled stationery card */
+.cj-back-msg {
+  position: relative;
+  background-color: var(--cj-paper-alt);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 21px,
+    var(--cj-border-soft) 21px 22px
+  );
+  background-position: 0 10px;
+  border: 1px solid var(--cj-border);
+  border-radius: 9px;
+  padding: 11px 16px 10px;
+  font-family: var(--cj-title-font);
+  font-size: 12.4px;
+  line-height: 22px;
+  color: var(--cj-ink);
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.theme-riso .cj-back-msg {
+  border: 1.5px solid var(--cj-accent);
+  border-radius: 2px;
+  box-shadow: 4px 4px 0 var(--cj-accent-3);
+}
+
+.cj-quote-mark {
+  position: absolute;
+  top: -8px;
+  left: 10px;
+  font-family: Georgia, serif;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--cj-accent-2);
+  opacity: 0.72;
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+
+/* Postage-stamp Achievement Badges */
+.cj-ach-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.cj-ach-stamp {
+  position: relative;
+  background: var(--cj-paper-alt);
+  border: 1.3px dashed var(--cj-border);
+  border-radius: 7px;
+  padding: 9px 6px 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.055);
+}
+
+.cj-ach-stamp::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 0.75px solid var(--cj-border-soft);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.cj-ach-stamp:nth-child(1) { transform: rotate(-1.2deg); }
+.cj-ach-stamp:nth-child(2) { transform: rotate(0.8deg); }
+.cj-ach-stamp:nth-child(3) { transform: rotate(-0.9deg); }
+
+.theme-riso .cj-ach-stamp {
+  border-style: solid;
+  border-width: 1.5px;
+  border-color: var(--cj-accent);
+  border-radius: 2px;
+  box-shadow: 3px 3px 0 var(--cj-accent-2);
+}
+
+.cj-ach-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--cj-chip-bg);
+  border: 1.2px solid var(--cj-accent);
+  box-shadow: inset 0 0 0 2px var(--cj-paper-alt);
+  color: var(--cj-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cj-ach-title {
+  font-size: 11.8px;
+  font-weight: 800;
+  color: var(--cj-ink);
+}
+
+.cj-ach-sub {
+  font-size: 9.8px;
+  color: var(--cj-ink-soft);
+  line-height: 1.25;
+}
+
+.cj-colophon {
+  text-align: center;
+  font-size: 10.6px;
+  color: var(--cj-ink-soft);
+  letter-spacing: 0.06em;
+}
+
+/* ==================== Bottom Pagination & Export Actions ==================== */
+.cj-bottom-bar {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 3;
+}
+
+.cj-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.cj-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: width 0.18s ease, background-color 0.18s ease;
+}
+
+.cj-dot.is-active {
+  width: 22px;
+  background: #f5f1e6;
+}
+
+.cj-dot-label {
+  margin-left: 4px;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.78);
+  font-variant-numeric: tabular-nums;
+}
+
+.cj-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+.cj-act-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(20, 24, 34, 0.9);
+  color: #f3f6fa;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.cj-act-btn:hover:not(:disabled) {
+  background: rgba(46, 54, 72, 0.96);
+  transform: translateY(-1px);
+}
+
+.cj-act-btn.is-primary {
+  background: #f5f1e6;
+  color: #182334;
+  border-color: #f5f1e6;
+}
+
+.cj-act-btn.is-primary:hover:not(:disabled) {
+  background: #ffffff;
+}
+
+.cj-act-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cj-export-menu {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  background: #1a202e;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 196px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+  z-index: 20;
+}
+
+.cj-export-opt {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #eef2f7;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 8px 10px;
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cj-export-opt:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.cj-export-opt small {
+  font-size: 10.5px;
+  color: rgba(226, 232, 240, 0.65);
+}
+
+/* ==================== Empty / Loading Skeleton ==================== */
+.cj-loading-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  color: var(--cj-ink-soft);
+  padding: 20px;
+}
+
+.cj-loading-bar {
+  width: 200px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--cj-track);
+  overflow: hidden;
+}
+
+.cj-loading-fill {
+  height: 100%;
+  background: var(--cj-accent);
+  transition: width 0.25s ease;
+}
+
+/* ==================== Mobile Responsive (<= 640px) ==================== */
+@media (max-width: 640px) {
+  .cj-backdrop {
+    padding: 8px 8px;
+    justify-content: center;
+  }
+
+  .cj-shell {
+    gap: 6px;
+  }
+
+  .cj-topbar {
+    gap: 5px;
+  }
+
+  .cj-pill,
+  .cj-pill-standalone {
+    font-size: 11px;
+    padding: 3.5px 8px;
+  }
+
+  .cj-pill-icon-btn {
+    width: 27px;
+    height: 27px;
+    font-size: 13px;
+  }
+
+  .cj-stage {
+    gap: 0;
+  }
+
+  .cj-nav-arrow {
+    display: none;
+  }
+
+  .cj-card {
+    width: min(374px, calc(100vw - 16px));
+    height: min(574px, calc(100dvh - 156px));
+    min-height: 500px;
+    padding: 14px 15px 12px;
+    border-radius: 14px;
+  }
+
+  .cj-page-title {
+    font-size: 19px;
+  }
+
+  .cj-title-ornament {
+    height: 12px;
+    margin: 1px 0 5px;
+  }
+
+  .cj-hero-metric {
+    font-size: 22px;
+  }
+
+  .cj-illus-cover {
+    max-height: 158px;
+  }
+
+  .cj-illus-emblem {
+    width: 140px;
+    height: 102px;
+  }
+
+  .cj-clock-svg {
+    width: 168px;
+    height: 168px;
+  }
+
+  .cj-footer-row {
+    min-height: 40px;
+    gap: 6px;
+  }
+
+  .cj-qr-frame {
+    width: 39px;
+    height: 39px;
+  }
+
+  .cj-qr-caption {
+    font-size: 8.5px;
+  }
+
+  .cj-qr-host {
+    font-size: 8px;
+  }
+
+  .cj-stamp {
+    font-size: 9px;
+    padding: 4px 9px;
+    letter-spacing: 0.06em;
+  }
+
+  .cj-row-card {
+    padding: 7px 9px;
+    gap: 4px;
+  }
+
+  .cj-stack.is-compact {
+    gap: 3px;
+  }
+
+  .cj-stack.is-compact .cj-row-card {
+    padding: 3.5px 8px;
+    gap: 1.5px;
+  }
+
+  .cj-stack.is-compact .cj-row-name {
+    font-size: 11px;
+  }
+
+  .cj-stack.is-compact .cj-row-val {
+    font-size: 10.4px;
+  }
+
+  .cj-stack.is-compact .cj-row-meta {
+    font-size: 8.8px;
+  }
+
+  .cj-ticket-val {
+    font-size: 17px;
+  }
+
+  .cj-wd-track {
+    width: 18px;
+    height: 46px;
+  }
+
+  .cj-wd-val {
+    font-size: 8.5px;
+  }
+
+  .cj-back-msg {
+    font-size: 11.6px;
+    padding: 10px 12px;
+    line-height: 20px;
+  }
+
+  .cj-act-btn {
+    font-size: 11.5px;
+    padding: 5.5px 10px;
+  }
+
+  .cj-export-menu {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}

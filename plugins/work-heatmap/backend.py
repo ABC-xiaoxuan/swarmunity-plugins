@@ -17,11 +17,93 @@ from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
+import io
 import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
+
+try:
+    from compression import zstd as _stdlib_zstd  # Python 3.14+ PEP 784
+except Exception:
+    _stdlib_zstd = None  # type: ignore[assignment]
+
+try:
+    import zstandard as _zstandard  # Optional third-party fallback for Python < 3.14
+except Exception:
+    _zstandard = None  # type: ignore[assignment]
+
+try:
+    import pyzstd as _pyzstd  # Optional third-party fallback for Python < 3.14
+except Exception:
+    _pyzstd = None  # type: ignore[assignment]
+
+
+def _iter_codex_lines(path: Path):
+    """Stream UTF-8 lines from plain .jsonl or .jsonl.zst safely with minimal RAM."""
+    if path.suffix == ".zst":
+        if _stdlib_zstd is not None and hasattr(_stdlib_zstd, "open"):
+            try:
+                with _stdlib_zstd.open(path, "rt", encoding="utf-8", errors="ignore") as tf:
+                    for line in tf:
+                        yield line
+                return
+            except Exception:
+                return
+        if _zstandard is not None:
+            try:
+                dctx = _zstandard.ZstdDecompressor()
+                with path.open("rb") as fh:
+                    with dctx.stream_reader(fh, read_across_frames=True) as reader:
+                        with io.TextIOWrapper(reader, encoding="utf-8", errors="ignore") as tf:
+                            for line in tf:
+                                yield line
+                return
+            except Exception:
+                return
+        if _pyzstd is not None and hasattr(_pyzstd, "open"):
+            try:
+                with _pyzstd.open(path, "rt", encoding="utf-8", errors="ignore") as tf:
+                    for line in tf:
+                        yield line
+                return
+            except Exception:
+                return
+        if shutil.which("zstd"):
+            cflags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+            proc = None
+            try:
+                proc = subprocess.Popen(
+                    ["zstd", "-dc", "--", str(path)],
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.DEVNULL,
+                    creationflags=cflags,
+                )
+                if proc.stdout is not None:
+                    with io.TextIOWrapper(proc.stdout, encoding="utf-8", errors="ignore") as tf:
+                        for line in tf:
+                            yield line
+            except Exception:
+                return
+            finally:
+                if proc is not None:
+                    try:
+                        proc.wait(timeout=3.0)
+                    except Exception:
+                        try:
+                            proc.kill()
+                        except Exception:
+                            pass
+            return
+        return
+    try:
+        with path.open("r", encoding="utf-8", errors="ignore") as fp:
+            for line in fp:
+                yield line
+    except Exception:
+        return
 import threading
 import time
 from typing import Any
@@ -703,17 +785,20 @@ class HeatmapService:
                 except Exception:
                     continue
 
-        # 3) Historical Codex sessions (`~/.codex/sessions/**/*.jsonl`)
-        codex_root = Path.home() / ".codex" / "sessions"
-        if codex_root.is_dir():
-            for cf in codex_root.rglob("*.jsonl"):
+        # 3) Historical Codex sessions (`~/.codex/sessions` & `archived_sessions`, .jsonl & .jsonl.zst)
+        codex_roots = [Path.home() / ".codex" / "sessions", Path.home() / ".codex" / "archived_sessions"]
+        for codex_root in codex_roots:
+            if not codex_root.is_dir():
+                continue
+            codex_files = list(codex_root.rglob("*.jsonl")) + list(codex_root.rglob("*.jsonl.zst"))
+            for cf in codex_files:
                 try:
-                    sid = cf.stem
+                    sid = cf.name.removesuffix(".zst").removesuffix(".jsonl")
                     cwd = ""
                     c_date, c_time = "", ""
                     first_user = ""
-                    with cf.open("r", encoding="utf-8", errors="ignore") as fp:
-                        for idx, ln in enumerate(fp):
+                    if True:
+                        for idx, ln in enumerate(_iter_codex_lines(cf)):
                             if idx > 80:
                                 break
                             try:
@@ -986,8 +1071,8 @@ class HeatmapService:
                 cf = self._cache_codex_paths.get(clean_id)
             if cf and cf.is_file():
                 try:
-                    with cf.open("r", encoding="utf-8", errors="ignore") as fp:
-                        for ln in fp:
+                    if True:
+                        for ln in _iter_codex_lines(cf):
                             try:
                                 obj = json.loads(ln)
                             except Exception:

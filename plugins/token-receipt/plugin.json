@@ -1,7 +1,7 @@
 {
   "id": "token-receipt",
   "name": "Token 小票与额度监控",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "author": "dongwangxing",
   "description": "本地零耗四引擎（agy / Codex / OpenCode / Kiro）热敏/暗夜用量小票 + 多引擎额度监控，支持 Codex 网关 404 自动降级本地统计与 Kiro 实时 Credits 配额。",
   "frontend": {

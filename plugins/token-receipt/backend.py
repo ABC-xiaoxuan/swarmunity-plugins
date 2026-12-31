@@ -9,6 +9,7 @@ import asyncio
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 import getpass
+import io
 import json
 import os
 from pathlib import Path
@@ -32,6 +33,86 @@ try:
     import tomllib  # type: ignore[import-not-found]
 except Exception:
     tomllib = None  # type: ignore[assignment]
+
+try:
+    from compression import zstd as _stdlib_zstd  # Python 3.14+ PEP 784
+except Exception:
+    _stdlib_zstd = None  # type: ignore[assignment]
+
+try:
+    import zstandard as _zstandard  # Optional third-party fallback for Python < 3.14
+except Exception:
+    _zstandard = None  # type: ignore[assignment]
+
+try:
+    import pyzstd as _pyzstd  # Optional third-party fallback for Python < 3.14
+except Exception:
+    _pyzstd = None  # type: ignore[assignment]
+
+
+def _iter_codex_jsonl_lines(path: Path):
+    """Stream UTF-8 lines from plain .jsonl or .jsonl.zst safely with minimal RAM."""
+    if path.suffix == ".zst":
+        if _stdlib_zstd is not None and hasattr(_stdlib_zstd, "open"):
+            try:
+                with _stdlib_zstd.open(path, "rt", encoding="utf-8", errors="replace") as tf:
+                    for line in tf:
+                        yield line
+                return
+            except Exception:
+                return
+        if _zstandard is not None:
+            try:
+                dctx = _zstandard.ZstdDecompressor()
+                with path.open("rb") as fh:
+                    with dctx.stream_reader(fh, read_across_frames=True) as reader:
+                        with io.TextIOWrapper(reader, encoding="utf-8", errors="replace") as tf:
+                            for line in tf:
+                                yield line
+                return
+            except Exception:
+                return
+        if _pyzstd is not None and hasattr(_pyzstd, "open"):
+            try:
+                with _pyzstd.open(path, "rt", encoding="utf-8", errors="replace") as tf:
+                    for line in tf:
+                        yield line
+                return
+            except Exception:
+                return
+        if shutil.which("zstd"):
+            cflags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+            proc = None
+            try:
+                proc = subprocess.Popen(
+                    ["zstd", "-dc", "--", str(path)],
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.DEVNULL,
+                    creationflags=cflags,
+                )
+                if proc.stdout is not None:
+                    with io.TextIOWrapper(proc.stdout, encoding="utf-8", errors="replace") as tf:
+                        for line in tf:
+                            yield line
+            except Exception:
+                return
+            finally:
+                if proc is not None:
+                    try:
+                        proc.wait(timeout=3.0)
+                    except Exception:
+                        try:
+                            proc.kill()
+                        except Exception:
+                            pass
+            return
+        return
+    try:
+        with path.open("r", encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                yield line
+    except Exception:
+        return
 
 RECEIPT_CACHE_TTL_SEC = 60.0
 QUOTA_CACHE_TTL_SEC = 600.0
@@ -447,7 +528,7 @@ def _iter_codex_session_files(
                         except OSError:
                             continue
                     for jf in day_dir.iterdir():
-                        if jf.suffix != ".jsonl" or not jf.is_file():
+                        if not jf.is_file() or not (jf.suffix == ".jsonl" or jf.name.endswith(".jsonl.zst")):
                             continue
                         if target_sid and target_sid not in jf.name:
                             continue
@@ -459,6 +540,22 @@ def _iter_codex_session_files(
                         out.append(jf)
     except Exception:
         return out
+    arch_dir = sessions_dir.parent / "archived_sessions"
+    if arch_dir.is_dir():
+        try:
+            for jf in arch_dir.iterdir():
+                if not jf.is_file() or not (jf.suffix == ".jsonl" or jf.name.endswith(".jsonl.zst")):
+                    continue
+                if target_sid and target_sid not in jf.name:
+                    continue
+                try:
+                    if start_ts > 0 and jf.stat().st_mtime < (start_ts - 60.0):
+                        continue
+                except OSError:
+                    continue
+                out.append(jf)
+        except Exception:
+            pass
     return out
 
 
@@ -477,15 +574,15 @@ def _scan_codex(
     scanned_files = 0
     for jf in files:
         scanned_files += 1
-        sid = jf.stem
+        sid = jf.name.removesuffix(".zst").removesuffix(".jsonl")
         cur_model = "codex-default"
         prev_total: Optional[Tuple[int, int, int, int, int]] = None
         pending_tools = 0
         pending_reads = 0
 
         try:
-            with jf.open("r", encoding="utf-8", errors="replace") as fh:
-                for raw_line in fh:
+            if True:
+                for raw_line in _iter_codex_jsonl_lines(jf):
                     line = raw_line.strip()
                     if not line or not line.startswith("{"):
                         continue
@@ -677,7 +774,8 @@ def _scan_opencode(
         acc.source_status["opencode"] = {"ok": False, "reason": "未找到 OpenCode 本地数据库"}
         return
 
-    uri = f"file:{quote(str(db_path.resolve()), safe='/:\\')}?mode=ro"
+    quoted_db = quote(str(db_path.resolve()), safe="/:\\")
+    uri = f"file:{quoted_db}?mode=ro"
     conn: Optional[sqlite3.Connection] = None
     try:
         conn = sqlite3.connect(uri, uri=True, timeout=2.0)

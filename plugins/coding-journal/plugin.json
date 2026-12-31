@@ -1,0 +1,19 @@
+{
+  "id": "coding-journal",
+  "name": "AI 编程漫游手帐",
+  "version": "1.3.0",
+  "author": "dongwangxing",
+  "description": "本地零隐私上传的全引擎（agy / Codex / Claude Code / OpenCode / Kiro / Pi / Gemini CLI / Cursor / Copilot）AI 编程漫游手帐：4 套手帐画风 × 白昼/暗夜双主题，7 页可视化纪念卡片、已删会话本地增量账本、实时脱敏（含助理名）、全页离线二维码与 2x 高清 PNG / 竖版长图 / 离线 HTML 纪念册导出。",
+  "icon": "icon.svg",
+  "frontend": {
+    "entry": "frontend/entry.js",
+    "style": "frontend/style.css"
+  },
+  "backend": {
+    "entry": "backend.py"
+  },
+  "assistant": {
+    "summary": "查看或刷新 AI 编程漫游手帐统计（年度/本月/近30天全引擎 Token、作息分布、活跃日历与项目足迹）",
+    "prompt": "用户想查看 AI 编程漫游手帐年度/月度统计或刷新本地手帐缓存时，可通过 `python -m zhongling.ctl plugin-call coding-journal <METHOD> <PATH>` 调用：\n1. 获取手帐数据（含进度状态）：`GET /summary?range=year|month|30d&year=2026&force=false`\n2. 手动触发后台重新扫描汇总：`POST /refresh`（传 `{\"range\": \"year\", \"year\": 2026}`）"
+  }
+}
